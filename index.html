@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FAF7F1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B1620" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0F3D5E" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#061C2B" media="(prefers-color-scheme: dark)">
 <meta name="description" content="워시엘(wash:L) — 주식회사 더블유앤에이치리빙의 프리미엄 홈케어 브랜드. 세제류·화장품 제조 및 유통, OEM·ODM 문의 1833-9389.">
 <title>워시엘 (wash:L)</title>
 <meta name="naver-site-verification" content="f70ba555451d94babe4dc626fc17497eeeddff09" />
@@ -20,71 +20,86 @@
 <style>
   /* ---------------------------------------------------------------
      wash:L — brand homepage (1차 시안)
-     Palette: ivory paper, deep navy ink, clean blue accent
+     Palette: clean blue & mint — ice-blue paper, deep blue header
      --------------------------------------------------------------- */
   :root{
     --sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
             "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
     --serif: Hahmlet, "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
 
-    --paper:#FAF7F1;
-    --paper-2:#F3EEE3;
+    /* clean blue & mint — 차가운 아이스블루 종이, 딥 블루 잉크 */
+    --paper:#F5FAFD;
+    --paper-2:#E6F3FB;
+    --mint-soft:#E8FAF4;
     --card:#FFFFFF;
-    --input-bg:#FBF8F2;
+    --input-bg:#F3FAFE;
 
-    --ink:#101F2C;
-    --ink-2:#4C5C68;
-    --ink-3:#8593A0;
+    --ink:#0A2536;
+    --ink-2:#3D5A6D;
+    --ink-3:#54748A;
 
-    --line:rgba(16,31,44,.13);
-    --line-soft:rgba(16,31,44,.07);
-    --line-strong:rgba(16,31,44,.30);
+    --line:rgba(10,45,70,.13);
+    --line-soft:rgba(10,45,70,.075);
+    --line-strong:rgba(10,45,70,.30);
 
-    --accent:#1C5F8A;
-    --accent-ink:#154B6E;
-    --accent-soft:#DEEAF2;
-    --btn-bg:#17547B;
-    --btn-fg:#F8FBFD;
-    --ring:rgba(28,95,138,.16);
-    --hl:rgba(28,95,138,.16);
+    --accent:#0369A1;
+    --accent-bright:#0EA5E9;
+    --mint:#0F766E;
+    --mint-bright:#10B981;
+    --accent-ink:#0B5480;
+    --accent-soft:#D7EDF9;
+    --btn-bg:linear-gradient(118deg,#0B84C4 0%,#0EA5E9 46%,#10B981 100%);
+    --btn-fg:#FFFFFF;
+    --ring:rgba(14,165,233,.20);
+    --hl:rgba(16,185,129,.30);
     --bad:#B0453A;
     --bad-soft:rgba(176,69,58,.13);
 
-    --art-line:#16283A;
-    --art-fill:#FDFCF8;
-    --art-soft:rgba(28,95,138,.13);
+    --art-line:#0A3A52;
+    --art-fill:#F8FDFF;
+    --art-soft:rgba(14,165,233,.16);
+
+    --header-bg:linear-gradient(112deg,#0F3D5E 0%,#115C86 52%,#0B6E79 100%);
+    --footer-bg:linear-gradient(158deg,#08283A 0%,#0D3B54 55%,#0A4B4E 100%);
 
     --shadow:0 24px 44px -30px rgba(12,32,48,.55);
     --radius:22px;
   }
   @media (prefers-color-scheme: dark){
     :root{
-      --paper:#0B1620;
-      --paper-2:#111F2A;
-      --card:#132330;
-      --input-bg:rgba(255,255,255,.035);
+      --paper:#071A26;
+      --paper-2:#0A2233;
+      --mint-soft:#072622;
+      --card:#0F2C3E;
+      --input-bg:rgba(255,255,255,.04);
 
-      --ink:#ECF1F4;
-      --ink-2:#A9B8C2;
-      --ink-3:#7C8E9A;
+      --ink:#E6F1F7;
+      --ink-2:#A6BDCA;
+      --ink-3:#7F9AAA;
 
-      --line:rgba(236,241,244,.15);
-      --line-soft:rgba(236,241,244,.075);
-      --line-strong:rgba(236,241,244,.38);
+      --line:rgba(230,241,247,.15);
+      --line-soft:rgba(230,241,247,.075);
+      --line-strong:rgba(230,241,247,.38);
 
-      --accent:#84C0E0;
-      --accent-ink:#A9D5EC;
-      --accent-soft:rgba(132,192,224,.14);
-      --btn-bg:#9DCBE6;
-      --btn-fg:#07151E;
-      --ring:rgba(132,192,224,.18);
-      --hl:rgba(132,192,224,.22);
+      --accent:#5CC8F5;
+      --accent-bright:#7DD3FC;
+      --mint:#34D399;
+      --mint-bright:#2DD4BF;
+      --accent-ink:#9BDDF7;
+      --accent-soft:rgba(92,200,245,.14);
+      --btn-bg:linear-gradient(118deg,#147BA8 0%,#0E93CE 48%,#0E9B78 100%);
+      --btn-fg:#FFFFFF;
+      --ring:rgba(92,200,245,.20);
+      --hl:rgba(52,211,153,.26);
       --bad:#F0958C;
       --bad-soft:rgba(240,149,140,.14);
 
       --art-line:#DCE7EC;
       --art-fill:rgba(255,255,255,.05);
-      --art-soft:rgba(132,192,224,.16);
+      --art-soft:rgba(125,211,252,.16);
+
+      --header-bg:linear-gradient(112deg,#061C2B 0%,#0B3A52 55%,#084C4A 100%);
+      --footer-bg:linear-gradient(158deg,#04141E 0%,#082C3E 55%,#073C3C 100%);
 
       --shadow:0 26px 48px -32px rgba(0,0,0,.85);
     }
@@ -911,6 +926,115 @@
     .product-shot img{transition:none}
     .modal-panel,.modal-backdrop{animation:none !important}
   }
+  /* ===============================================================
+     CLEAN BLUE & MINT — 2026-12 색감 테마
+     연한 아이스블루 · 소프트 민트 섹션 리듬, 딥 클린블루 헤더
+     =============================================================== */
+
+  /* ---------- header: deep clean blue bar ---------- */
+  .site-header{
+    background:var(--header-bg);
+    color:#FFFFFF;
+    border-bottom-color:rgba(255,255,255,.12);
+  }
+  .site-header.scrolled{
+    background:var(--header-bg);
+    border-bottom-color:rgba(255,255,255,.18);
+    box-shadow:0 16px 34px -26px rgba(3,22,36,.9);
+  }
+  .site-header .brand-dot{fill:#7DE3CB}
+  .site-header .brand-name{color:#FFFFFF}
+  .site-header .brand-sub{color:rgba(255,255,255,.80);border-left-color:rgba(255,255,255,.28)}
+  .site-header .nav a{color:rgba(255,255,255,.88)}
+  .site-header .nav a:hover{color:#FFFFFF}
+  .site-header .nav a::after{background:linear-gradient(90deg,#7DD3FC,#34D399)}
+  .site-header .header-cta{
+    background:#FFFFFF;
+    color:#0F3D5E;
+    box-shadow:0 10px 22px -16px rgba(0,0,0,.55);
+  }
+  .site-header .header-cta:hover{background:#EAF8FF;color:#0B5480}
+  .site-header :where(a,button):focus-visible{outline-color:#9BE7FF}
+
+  /* ---------- hero · band: ice blue with mint bloom ---------- */
+  .hero{background:linear-gradient(180deg,#E6F5FD 0%,#F3FAFE 58%,var(--paper) 100%)}
+  .hero::before{
+    background:
+      radial-gradient(46% 56% at 20% 16%, rgba(14,165,233,.18), transparent 72%),
+      radial-gradient(44% 52% at 80% 44%, rgba(16,185,129,.15), transparent 74%);
+  }
+  .hero-caption b{color:var(--mint)}
+  .band{background:linear-gradient(90deg,#DFF2FC 0%,#E4F8F5 52%,#E8FAF3 100%)}
+  .band-seq i{background:var(--mint-bright);opacity:.75}
+
+  /* ---------- section rhythm ---------- */
+  #brand{background:linear-gradient(180deg,#FFFFFF 0%,var(--paper) 100%)}
+  #products{background:var(--paper-2)}
+  #oem{background:var(--mint-soft)}
+  #location{background:linear-gradient(180deg,#FFFFFF 0%,#F0FAFE 100%)}
+  #contact{background:linear-gradient(176deg,#E9F6FD 0%,#E7FAF5 100%)}
+
+  /* ---------- accents ---------- */
+  .pillar-num{color:var(--mint)}
+  .chips li{background:#EAF7FD;border-color:rgba(14,165,233,.16)}
+  .product-no,.product-zoom{background:rgba(255,255,255,.9);border-color:rgba(14,165,233,.18)}
+  .product:hover .product-zoom{background:#FFFFFF}
+  .product-shot,.modal-shots .frame{background:linear-gradient(160deg,#E1F1FA 0%,#DEF6F0 100%)}
+  .form-card{border-color:rgba(14,165,233,.16);box-shadow:0 30px 60px -42px rgba(6,58,84,.55)}
+  .process{
+    background:linear-gradient(170deg,#FFFFFF 0%,#F1FBF8 100%);
+    border-color:rgba(15,118,110,.18);
+    box-shadow:0 20px 40px -34px rgba(6,60,70,.45);
+  }
+  .steps .dot{background:#FFFFFF;border-color:rgba(15,118,110,.22);color:var(--mint)}
+  .quote::before{color:var(--accent-bright)}
+
+  /* ---------- footer: deep navy-teal bookend ---------- */
+  .site-footer{
+    background:var(--footer-bg);
+    border-top:0;
+    color:#C7DFEA;
+  }
+  .site-footer .brand-dot{fill:#5EEAD4}
+  .site-footer .brand-name{color:#FFFFFF}
+  .site-footer .brand-sub{color:rgba(255,255,255,.72);border-left-color:rgba(255,255,255,.25)}
+  .footer-desc{color:#B6D3E0}
+  .footer-company{color:#FFFFFF}
+  .footer-info{color:#A6C6D5}
+  .footer-info a{color:#FFFFFF}
+  .footer-info a:hover{color:#5EEAD4}
+  .footer-legal{color:#A6C6D5}
+  .footer-legal b{color:#FFFFFF}
+  .footer-copy{color:#8FB4C6}
+
+  @media (prefers-color-scheme: dark){
+    .hero{background:linear-gradient(180deg,#0A2333 0%,var(--paper) 60%)}
+    .hero::before{
+      background:
+        radial-gradient(46% 56% at 20% 16%, rgba(92,200,245,.16), transparent 72%),
+        radial-gradient(44% 52% at 80% 44%, rgba(52,211,153,.13), transparent 74%);
+    }
+    .band{background:linear-gradient(90deg,#0A2838 0%,#092E2C 100%)}
+    #brand{background:linear-gradient(180deg,#0B2434 0%,var(--paper) 100%)}
+    #products{background:#0A2233}
+    #oem{background:#072622}
+    #location{background:linear-gradient(180deg,#0B2434 0%,var(--paper) 100%)}
+    #contact{background:linear-gradient(176deg,#0A2434 0%,#06211F 100%)}
+    .chips li{background:rgba(255,255,255,.05);border-color:rgba(125,211,252,.16)}
+    .product-shot,.modal-shots .frame{background:#0E2A38}
+    .product-no,.product-zoom{background:rgba(11,28,40,.8);border-color:rgba(255,255,255,.18)}
+    .product:hover .product-zoom{background:rgba(15,44,62,.95)}
+    .form-card{border-color:rgba(125,211,252,.18);box-shadow:var(--shadow)}
+    .process{
+      background:linear-gradient(170deg,#0F2C3E 0%,#082A28 100%);
+      border-color:rgba(45,212,191,.20);
+      box-shadow:none;
+    }
+    .steps .dot{background:#0C2434;border-color:rgba(125,211,252,.25);color:var(--accent)}
+    .site-header .header-cta{background:#EAF8FF;color:#0B3A52}
+    .footer-desc{color:#A9C8D6}
+  }
+
 </style>
 </head>
 <body id="top">
