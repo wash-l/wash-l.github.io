@@ -414,129 +414,86 @@
     .brand-sticky{position:sticky;top:104px;align-self:start}
   }
 
-  /* ---------- products ---------- */
-  .product-grid{
-    display:grid;
-    grid-template-columns:1fr;
+  /* ---------- products (horizontal carousel) ---------- */
+  .carousel{position:relative}
+  .product-track{
+    --cw:calc(100% - 56px);
+    display:flex;
     gap:16px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    padding-block:14px 18px;
+    margin-block:-14px -18px;
+    cursor:grab;
   }
-  .product{
-    position:relative;
-    display:flex;flex-direction:column;
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    overflow:hidden;
-    transition:transform .4s cubic-bezier(.2,.7,.2,1), border-color .4s, box-shadow .4s;
+  .product-track::-webkit-scrollbar{display:none}
+  .product-track:focus-visible{outline:2px solid var(--accent);outline-offset:8px;border-radius:10px}
+  .product-track.is-dragging{cursor:grabbing;user-select:none;scroll-snap-type:none}
+  .product-track.is-dragging .product-open{cursor:grabbing}
+  .product-track::after{content:"";flex:0 0 40px}
+  .product-track > .product{
+    flex:0 0 var(--cw);
+    scroll-snap-align:start;
   }
-  .product:hover{
-    transform:translateY(-5px);
-    border-color:var(--line-strong);
-    box-shadow:var(--shadow);
-  }
-  .product:focus-within{border-color:var(--accent)}
-  .product-shot{
-    position:relative;
-    aspect-ratio:4 / 5;
-    background:#E8E4DD;
-    overflow:hidden;
-  }
-  .product-shot img{
-    display:block;width:100%;height:100%;
-    object-fit:cover;object-position:center;
-    transition:transform .6s cubic-bezier(.2,.7,.2,1);
-  }
-  .product:hover .product-shot img{transform:scale(1.025)}
-  .product-no{
-    position:absolute;top:12px;left:14px;z-index:1;
-    padding:2px 9px 3px;
-    border:1px solid var(--line-soft);
-    border-radius:999px;
-    background:rgba(250,247,241,.85);
-    font-size:10px;font-weight:700;letter-spacing:.2em;
-    color:var(--ink-2);
-    -webkit-backdrop-filter:blur(6px);
-    backdrop-filter:blur(6px);
-  }
-  .product-zoom{
-    position:absolute;right:12px;bottom:12px;z-index:1;
-    display:inline-flex;align-items:center;
-    padding:4px 10px 5px;
-    border:1px solid var(--line-soft);
-    border-radius:999px;
-    background:rgba(250,247,241,.9);
-    font-size:10.5px;font-weight:700;letter-spacing:.02em;
-    color:var(--ink);
-    -webkit-backdrop-filter:blur(6px);
-    backdrop-filter:blur(6px);
-    transition:background .25s;
-  }
-  .product:hover .product-zoom{background:#FFFDF8}
-  @media (prefers-color-scheme: dark){
-    .product-shot{background:#1A2A36}
-    .product-no,.product-zoom{
-      background:rgba(11,22,32,.78);
-      color:var(--ink);
-      border-color:rgba(236,241,244,.18);
+  @media (min-width:640px){
+    .product-track{--cw:min(calc((100% - 16px) / 2), 420px)}
+    .product-track::before,
+    .product-track::after{
+      content:"";
+      flex:0 0 calc((100% - var(--cw)) / 2 - 16px);
     }
-    .product:hover .product-zoom{background:rgba(19,35,48,.94)}
+    .product-track > .product{scroll-snap-align:center}
   }
-  .product-open{
-    position:absolute;inset:0;z-index:2;
-    width:100%;height:100%;
-    margin:0;padding:0;border:0;border-radius:inherit;
-    background:transparent;
-    color:transparent;font:inherit;
-    cursor:pointer;
+  .product-track .product-body{display:flex;flex-direction:column;flex:1}
+  .product-track .product-more{margin-top:auto;padding-top:15px}
+
+  /* carousel controls */
+  .carousel-nav{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    margin-top:18px;
   }
-  .product-open:focus-visible{
-    outline:2px solid var(--accent);
-    outline-offset:-4px;
-  }
-  .product-body{padding:16px 18px 20px}
-  .product-tag{
-    margin:0 0 5px;
-    font-size:10px;font-weight:700;letter-spacing:.22em;
-    color:var(--accent);
-  }
-  .product-body h3{
-    margin:0 0 6px;font-size:16.5px;font-weight:800;letter-spacing:-.025em;
-  }
-  .product-desc{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
-  .chips{
-    display:flex;flex-wrap:wrap;gap:6px;
-    list-style:none;margin:12px 0 0;padding:0;
-  }
-  .chips li{
-    padding:3px 9px 4px;
-    border:1px solid var(--line-soft);
+  .carousel-dots{display:flex;align-items:center;gap:8px}
+  .carousel-dot{
+    width:30px;height:30px;padding:0;
+    display:grid;place-items:center;
+    border:1px solid var(--line);
     border-radius:999px;
-    background:var(--paper-2);
-    font-size:10.5px;font-weight:600;letter-spacing:-.01em;
-    color:var(--ink-2);
+    background:transparent;
+    color:var(--ink-3);
+    font:inherit;font-size:11px;font-weight:700;letter-spacing:.02em;
+    cursor:pointer;
+    transition:background .25s,border-color .25s,color .25s,box-shadow .25s;
   }
-  .product-more{
-    display:inline-flex;align-items:center;gap:5px;
-    margin:15px 0 0;
-    font-size:12px;font-weight:700;color:var(--accent);
+  .carousel-dot:hover{border-color:var(--accent);color:var(--accent)}
+  .carousel-dot.is-active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:var(--paper);
+    box-shadow:0 8px 18px -12px rgba(3,105,161,.9);
   }
-  .product-more svg{width:12px;height:12px;flex:none}
-  .product-foot{
-    display:flex;align-items:flex-start;gap:8px;
-    margin-top:22px;padding-top:18px;
-    border-top:1px solid var(--line-soft);
-    font-size:12.5px;line-height:1.7;color:var(--ink-3);
+  .carousel-arrow{
+    width:42px;height:42px;padding:0;
+    display:grid;place-items:center;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:var(--card);
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .25s,border-color .25s,color .25s,transform .25s,box-shadow .25s;
   }
-  .product-foot svg{width:14px;height:14px;flex:none;margin-top:3px;color:var(--accent)}
-  @media (min-width:520px){
-    .product-grid{grid-template-columns:1fr 1fr;gap:16px}
+  .carousel-arrow svg{width:16px;height:16px}
+  .carousel-arrow:hover:not(:disabled){
+    border-color:var(--accent);color:var(--accent);
+    transform:translateY(-1px);box-shadow:var(--shadow);
   }
-  @media (min-width:1000px){
-    .product-grid{grid-template-columns:repeat(4,1fr);gap:18px}
-    .product-body{padding:16px 16px 20px}
-    .product-body h3{font-size:15.5px}
-    .chips li{font-size:10px}
-  }
+  .carousel-arrow:active:not(:disabled){transform:none}
+  .carousel-arrow:disabled{opacity:.34;cursor:default}
+  .carousel-arrow:focus-visible,.carousel-dot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
   /* ---------- product detail modal ---------- */
   .modal{
@@ -1195,103 +1152,117 @@
       <div class="sec-head">
         <p class="eyebrow rise"><span class="bar"></span>02 — 제품 라인업</p>
         <h2 class="h2 rise">생활에 닿는 네 가지</h2>
-        <p class="lead rise">액체세탁세제, 캡슐세제, 섬유유연제, 주방세제. 워시엘 프리미엄 컬렉션의 네 가지입니다. 제품을 누르면 앞면과 뒷면, 라벨 기준 상세 스펙을 볼 수 있습니다.</p>
+        <p class="lead rise">액체세탁세제, 캡슐세제, 섬유유연제, 주방세제. 워시엘 프리미엄 컬렉션의 네 가지입니다. 옆으로 넘겨 살펴보고, 제품을 누르면 앞면과 뒷면, 라벨 기준 상세 스펙을 볼 수 있습니다.</p>
       </div>
 
-      <div class="product-grid">
+      <div class="carousel rise" data-carousel aria-roledescription="캐러셀" aria-label="워시엘 제품 4종">
+        <div class="product-track" data-track tabindex="0" role="group" aria-label="제품 목록 — 좌우로 넘겨 보세요">
+          <article class="product">
+            <div class="product-shot">
+              <span class="product-no">01</span>
+              <img src="images/liquid-detergent-front.jpg" width="720" height="900" loading="lazy" decoding="async"
+                   alt="워시엘 액체세탁세제 1.85L 파우치 앞면">
+              <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
+            </div>
+            <div class="product-body">
+              <p class="product-tag">Liquid</p>
+              <h3>워시엘 액체세탁세제</h3>
+              <p class="product-desc">초고농축 액체세탁세제. 1.85L, 드럼·일반 겸용.</p>
+              <ul class="chips" aria-label="주요 특징">
+                <li>포근한 코튼향</li>
+                <li>피부자극지수 0.0</li>
+                <li>13종 유해성분 무첨가</li>
+              </ul>
+              <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </p>
+            </div>
+            <button class="product-open" type="button" data-product="liquid" aria-label="워시엘 액체세탁세제 상세 정보 보기"></button>
+          </article>
+          <article class="product">
+            <div class="product-shot">
+              <span class="product-no">02</span>
+              <img src="images/capsule-detergent-front.jpg" width="720" height="900" loading="lazy" decoding="async"
+                   alt="워시엘 캡슐세제 360g 파우치 앞면">
+              <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
+            </div>
+            <div class="product-body">
+              <p class="product-tag">Capsule</p>
+              <h3>워시엘 캡슐세제</h3>
+              <p class="product-desc">한 알로 끝내는 초고농축 캡슐세제. 360g, 12g × 30개입.</p>
+              <ul class="chips" aria-label="주요 특징">
+                <li>어린이보호포장</li>
+                <li>피부자극지수 0.0</li>
+                <li>포근한 코튼향</li>
+              </ul>
+              <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </p>
+            </div>
+            <button class="product-open" type="button" data-product="capsule" aria-label="워시엘 캡슐세제 상세 정보 보기"></button>
+          </article>
+          <article class="product">
+            <div class="product-shot">
+              <span class="product-no">03</span>
+              <img src="images/fabric-softener-front.jpg" width="720" height="900" loading="lazy" decoding="async"
+                   alt="워시엘 섬유유연제 1.85L 파우치 앞면">
+              <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
+            </div>
+            <div class="product-body">
+              <p class="product-tag">Softener</p>
+              <h3>워시엘 섬유유연제</h3>
+              <p class="product-desc">세탁 마지막 단계에 더하는 초고농축 섬유유연제. 1.85L.</p>
+              <ul class="chips" aria-label="주요 특징">
+                <li>에센셜·티트리 오일</li>
+                <li>민감 피부 저자극</li>
+                <li>13종 유해성분 무첨가</li>
+              </ul>
+              <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </p>
+            </div>
+            <button class="product-open" type="button" data-product="softener" aria-label="워시엘 섬유유연제 상세 정보 보기"></button>
+          </article>
+          <article class="product">
+            <div class="product-shot">
+              <span class="product-no">04</span>
+              <img src="images/dish-detergent-front.jpg" width="720" height="900" loading="lazy" decoding="async"
+                   alt="워시엘 주방세제 1.85L 파우치 앞면">
+              <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
+            </div>
+            <div class="product-body">
+              <p class="product-tag">Dish</p>
+              <h3>워시엘 주방세제</h3>
+              <p class="product-desc">프리미엄 1종 주방세제. 식기·야채·과일 세척용 1.85L.</p>
+              <ul class="chips" aria-label="주요 특징">
+                <li>블루베리 &amp; 사과향</li>
+                <li>흐르는 물 5초 헹굼</li>
+                <li>식물성 세정 성분</li>
+              </ul>
+              <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </p>
+            </div>
+            <button class="product-open" type="button" data-product="dish" aria-label="워시엘 주방세제 상세 정보 보기"></button>
+          </article>
+        </div>
 
-        <article class="product rise">
-          <div class="product-shot">
-            <span class="product-no">01</span>
-            <img src="images/liquid-detergent-front.jpg" width="720" height="900" loading="lazy" decoding="async"
-                 alt="워시엘 액체세탁세제 1.85L 파우치 앞면">
-            <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
+        <div class="carousel-nav">
+          <div class="carousel-dots" role="group" aria-label="제품 선택">
+            <button class="carousel-dot is-active" type="button" aria-label="1번째 제품 보기" aria-current="true">1</button>
+            <button class="carousel-dot" type="button" aria-label="2번째 제품 보기">2</button>
+            <button class="carousel-dot" type="button" aria-label="3번째 제품 보기">3</button>
+            <button class="carousel-dot" type="button" aria-label="4번째 제품 보기">4</button>
           </div>
-          <div class="product-body">
-            <p class="product-tag">Liquid</p>
-            <h3>워시엘 액체세탁세제</h3>
-            <p class="product-desc">초고농축 액체세탁세제. 1.85L, 드럼·일반 겸용.</p>
-            <ul class="chips" aria-label="주요 특징">
-              <li>포근한 코튼향</li>
-              <li>피부자극지수 0.0</li>
-              <li>13종 유해성분 무첨가</li>
-            </ul>
-            <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </p>
+          <div class="carousel-arrows">
+            <button class="carousel-arrow" type="button" data-dir="-1" aria-label="이전 제품 보기">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+            </button>
+            <button class="carousel-arrow" type="button" data-dir="1" aria-label="다음 제품 보기">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+            </button>
           </div>
-          <button class="product-open" type="button" data-product="liquid" aria-label="워시엘 액체세탁세제 상세 정보 보기"></button>
-        </article>
-
-        <article class="product rise" style="--d:.06s">
-          <div class="product-shot">
-            <span class="product-no">02</span>
-            <img src="images/capsule-detergent-front.jpg" width="720" height="900" loading="lazy" decoding="async"
-                 alt="워시엘 캡슐세제 360g 파우치 앞면">
-            <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
-          </div>
-          <div class="product-body">
-            <p class="product-tag">Capsule</p>
-            <h3>워시엘 캡슐세제</h3>
-            <p class="product-desc">한 알로 끝내는 초고농축 캡슐세제. 360g, 12g × 30개입.</p>
-            <ul class="chips" aria-label="주요 특징">
-              <li>어린이보호포장</li>
-              <li>피부자극지수 0.0</li>
-              <li>포근한 코튼향</li>
-            </ul>
-            <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </p>
-          </div>
-          <button class="product-open" type="button" data-product="capsule" aria-label="워시엘 캡슐세제 상세 정보 보기"></button>
-        </article>
-
-        <article class="product rise" style="--d:.12s">
-          <div class="product-shot">
-            <span class="product-no">03</span>
-            <img src="images/fabric-softener-front.jpg" width="720" height="900" loading="lazy" decoding="async"
-                 alt="워시엘 섬유유연제 1.85L 파우치 앞면">
-            <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
-          </div>
-          <div class="product-body">
-            <p class="product-tag">Softener</p>
-            <h3>워시엘 섬유유연제</h3>
-            <p class="product-desc">세탁 마지막 단계에 더하는 초고농축 섬유유연제. 1.85L.</p>
-            <ul class="chips" aria-label="주요 특징">
-              <li>에센셜·티트리 오일</li>
-              <li>민감 피부 저자극</li>
-              <li>13종 유해성분 무첨가</li>
-            </ul>
-            <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </p>
-          </div>
-          <button class="product-open" type="button" data-product="softener" aria-label="워시엘 섬유유연제 상세 정보 보기"></button>
-        </article>
-
-        <article class="product rise" style="--d:.18s">
-          <div class="product-shot">
-            <span class="product-no">04</span>
-            <img src="images/dish-detergent-front.jpg" width="720" height="900" loading="lazy" decoding="async"
-                 alt="워시엘 주방세제 1.85L 파우치 앞면">
-            <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
-          </div>
-          <div class="product-body">
-            <p class="product-tag">Dish</p>
-            <h3>워시엘 주방세제</h3>
-            <p class="product-desc">프리미엄 1종 주방세제. 식기·야채·과일 세척용 1.85L.</p>
-            <ul class="chips" aria-label="주요 특징">
-              <li>블루베리 &amp; 사과향</li>
-              <li>흐르는 물 5초 헹굼</li>
-              <li>식물성 세정 성분</li>
-            </ul>
-            <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
-            </p>
-          </div>
-          <button class="product-open" type="button" data-product="dish" aria-label="워시엘 주방세제 상세 정보 보기"></button>
-        </article>
-
+        </div>
       </div>
 
       <p class="product-foot">
@@ -1490,7 +1461,7 @@
       <p><a class="footer-mail" href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98">gkwlsdkdl@naver.com</a></p>
       <p class="footer-legal">
         <b>주식회사 더블유앤에이치리빙</b> (W&amp;H LIVING CO.,Ltd.)<br>
-        대표 김혁진 · 사업자등록번호 501-88-03565<br>
+        대표 김혁진 · 송원석 · 사업자등록번호 501-88-03565<br>
         업태·종목 제조업 · 치약, 비누 및 기타 세제 제조업<br>
         경기도 화성시 효행구 매송면 야목동길26번길 11
       </p>
@@ -1655,6 +1626,137 @@
       });
     });
   }
+
+  /* ---- product carousel (가로 슬라이드) ---- */
+  var carousel = document.querySelector('[data-carousel]');
+  if (carousel) (function () {
+    var track = carousel.querySelector('[data-track]');
+    if (!track) return;
+    var slides = [].slice.call(track.querySelectorAll('.product'));
+    var dots = [].slice.call(carousel.querySelectorAll('.carousel-dot'));
+    var btnPrev = carousel.querySelector('[data-dir="-1"]');
+    var btnNext = carousel.querySelector('[data-dir="1"]');
+    if (!slides.length) return;
+    var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var active = 0;
+    var suppressUntil = 0;
+    var moved = false;
+
+    function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+    function maxScroll() { return Math.max(0, track.scrollWidth - track.clientWidth); }
+    function leftOf(el) {
+      return el.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+    }
+    function targetFor(i) {
+      var el = slides[i];
+      var w = el.getBoundingClientRect().width;
+      var align = (window.getComputedStyle(el).scrollSnapAlign || 'start').split(' ')[0];
+      var target = leftOf(el);
+      if (align === 'center') target -= (track.clientWidth - w) / 2;
+      return Math.round(clamp(target, 0, maxScroll()));
+    }
+    function indexAt() {
+      var center = track.clientWidth / 2;
+      var best = 0, bestD = Infinity;
+      slides.forEach(function (el, i) {
+        var r = el.getBoundingClientRect();
+        var d = Math.abs((r.left - track.getBoundingClientRect().left) + r.width / 2 - center);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      return best;
+    }
+    function paint() {
+      dots.forEach(function (d, i) {
+        if (i === active) { d.classList.add('is-active'); d.setAttribute('aria-current', 'true'); }
+        else { d.classList.remove('is-active'); d.removeAttribute('aria-current'); }
+      });
+      if (btnPrev) btnPrev.disabled = track.scrollLeft <= 1;
+      if (btnNext) btnNext.disabled = track.scrollLeft >= maxScroll() - 1;
+    }
+    function goTo(i, instant) {
+      i = clamp(i, 0, slides.length - 1);
+      active = i;
+      var left = targetFor(i);
+      var behavior = (instant || reduceMotion) ? 'auto' : 'smooth';
+      try { track.scrollTo({ left: left, behavior: behavior }); }
+      catch (e) { track.scrollLeft = left; }
+      paint();
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { goTo(i); });
+    });
+    if (btnPrev) btnPrev.addEventListener('click', function () { goTo(indexAt() - 1); });
+    if (btnNext) btnNext.addEventListener('click', function () { goTo(indexAt() + 1); });
+
+    var raf = 0;
+    track.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = window.requestAnimationFrame(function () {
+        raf = 0;
+        active = indexAt();
+        paint();
+      });
+    }, { passive: true });
+
+    track.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        goTo(indexAt() + (ev.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+
+    /* swipe / drag — 클릭(상세 열기)과 충돌하지 않도록 */
+    var dragging = false, pid = null, startX = 0, startLeft = 0, isMouse = false;
+    function dragStart(ev) {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      dragging = true;
+      isMouse = ev.pointerType === 'mouse';
+      pid = ev.pointerId;
+      startX = ev.clientX;
+      startLeft = track.scrollLeft;
+      moved = false;
+      if (isMouse) track.classList.add('is-dragging');
+    }
+    function dragMove(ev) {
+      if (!dragging || ev.pointerId !== pid) return;
+      var dx = ev.clientX - startX;
+      if (!moved && Math.abs(dx) > 7) moved = true;
+      if (isMouse && moved) {
+        track.scrollLeft = startLeft - dx;
+        if (ev.cancelable) ev.preventDefault();
+      }
+    }
+    function dragEnd(ev) {
+      if (!dragging || (ev && ev.pointerId !== pid)) return;
+      dragging = false;
+      pid = null;
+      if (isMouse) {
+        track.classList.remove('is-dragging');
+        if (moved) goTo(indexAt());
+      }
+      if (moved) suppressUntil = Date.now() + 320;
+      window.setTimeout(function () { moved = false; }, 380);
+    }
+    track.addEventListener('pointerdown', dragStart);
+    track.addEventListener('pointermove', dragMove);
+    window.addEventListener('pointerup', dragEnd);
+    window.addEventListener('pointercancel', dragEnd);
+    track.addEventListener('click', function (ev) {
+      if (Date.now() < suppressUntil || moved) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      }
+    }, true);
+
+    window.addEventListener('resize', function () {
+      window.requestAnimationFrame(function () { active = indexAt(); paint(); });
+    });
+    window.addEventListener('load', function () { active = indexAt(); paint(); });
+    active = indexAt();
+    paint();
+  })();
 
   /* ---- product detail modal ---- */
   var PRODUCTS = {
