@@ -560,6 +560,7 @@
     display:flex;align-items:center;justify-content:space-between;gap:16px;
     margin-top:18px;
   }
+  .carousel-arrows{display:flex;align-items:center;gap:8px}
   .carousel-dots{display:flex;align-items:center;gap:8px}
   .carousel-dot{
     width:30px;height:30px;padding:0;
@@ -1759,11 +1760,10 @@
       return Math.round(clamp(target, 0, maxScroll()));
     }
     function indexAt() {
-      var center = track.clientWidth / 2;
+      var sl = track.scrollLeft;
       var best = 0, bestD = Infinity;
       slides.forEach(function (el, i) {
-        var r = el.getBoundingClientRect();
-        var d = Math.abs((r.left - track.getBoundingClientRect().left) + r.width / 2 - center);
+        var d = Math.abs(targetFor(i) - sl);
         if (d < bestD) { bestD = d; best = i; }
       });
       return best;
