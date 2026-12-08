@@ -1157,9 +1157,7 @@
 
   /* ---------- hero fine polish ---------- */
   .hero{padding-top:12px}
-  .hero-meta{gap:14px 30px}
   .hero-meta li span{letter-spacing:.17em}
-  .hero-meta li:first-child span{color:var(--accent)}
 
   /* ---------- daily / lifestyle ---------- */
   .daily-grid{
@@ -1169,7 +1167,7 @@
     display:grid;grid-template-columns:1fr 1fr;gap:12px;
   }
   .daily-card{display:flex;flex-direction:column;min-width:0}
-  .daily-card:first-child{grid-column:1 / -1}
+  .daily-card--wide{grid-column:1 / -1}
   .daily-shot{
     position:relative;margin:0;overflow:hidden;
     border:1px solid var(--line);border-radius:20px;
@@ -1181,6 +1179,7 @@
     aspect-ratio:4 / 5;object-fit:cover;
     transition:transform .9s cubic-bezier(.2,.7,.2,1);
   }
+  .daily-card--wide .daily-shot img{aspect-ratio:4 / 3}
   .daily-card:hover .daily-shot img{transform:scale(1.022)}
   .daily-cap{
     display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
@@ -1192,8 +1191,9 @@
   }
   .daily-cap span{font-size:12.5px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em}
   @media (min-width:700px){
-    .daily-grid{grid-template-columns:repeat(3,1fr);gap:16px}
-    .daily-card:first-child{grid-column:auto}
+    .daily-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+    .daily-shot img{aspect-ratio:1 / 1}
+    .daily-card--wide .daily-shot img{aspect-ratio:2.15 / 1}
     .daily-cap span{font-size:13.5px}
   }
   @media (prefers-color-scheme: dark){
@@ -1237,6 +1237,7 @@
     width:32px;opacity:1;
     background:linear-gradient(90deg,var(--accent-bright),var(--mint-bright));
   }
+  .carousel-dot.is-active{background:transparent;border-color:transparent;color:transparent;box-shadow:none}
   .carousel-arrow{
     border-color:var(--line);
     background:var(--card);
@@ -1266,7 +1267,7 @@
   .footer-logo .brand-name{font-size:16.5px;letter-spacing:.04em}
   .footer-logo .brand-sub{display:inline;font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.68);border-left:1px solid rgba(255,255,255,.24);padding-left:10px;margin-left:1px}
   .footer-desc{margin:0;font-size:12.5px;line-height:1.8;color:#B6D3E0}
-  .footer-cols{display:grid;gap:26px}
+  .footer-motto{margin:16px 0 0;max-width:23ch;font-size:12.5px;line-height:1.7;letter-spacing:-.005em;color:rgba(255,255,255,.58)}
   .footer-label{margin:0 0 12px;font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.44)}
   .footer-col p{margin:0 0 5px;font-size:12.5px;line-height:1.8;color:#A6C6D5}
   .footer-col p:last-child{margin-bottom:0}
@@ -1281,10 +1282,12 @@
   .footer-bottom{margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
   .footer-copy{margin:0;font-size:11px;letter-spacing:.05em;color:#8FB4C6}
   @media (min-width:640px){
-    .footer-cols{grid-template-columns:auto auto;gap:64px}
+    .footer-top{grid-template-columns:1fr 1fr;column-gap:40px}
+    .footer-brand{grid-column:1 / -1}
   }
   @media (min-width:880px){
-    .footer-top{grid-template-columns:1fr auto;align-items:start;gap:72px}
+    .footer-top{grid-template-columns:1.25fr 1fr 1.15fr;align-items:start;gap:48px}
+    .footer-brand{grid-column:auto}
   }
 
 </style>
@@ -1421,10 +1424,10 @@
       </div>
 
       <ul class="daily-grid">
-        <li class="daily-card rise">
+        <li class="daily-card daily-card--wide rise">
           <figure class="daily-shot">
-            <img src="images/lifestyle-laundry.jpg" width="1000" height="1250" loading="lazy" decoding="async"
-                 alt="햇살 드는 세탁실 선반 위에 놓인 워시엘 액체세탁세제와 가지런히 개어 둔 흰 수건">
+            <img src="images/lifestyle-laundry.jpg" width="1400" height="934" loading="lazy" decoding="async"
+                 alt="햇살 드는 세탁실 선반 위에 놓인 워시엘 액체세탁세제와 가지런히 개어 둔 흰 수건, 바구니와 화분">
           </figure>
           <figcaption class="daily-cap"><b>Laundry</b><span>햇살 드는 세탁실, 액체세탁세제</span></figcaption>
         </li>
@@ -1597,6 +1600,10 @@
         </div>
 
         <p class="note rise">제품 사양과 수량에 따라 조건과 일정이 달라집니다. 자세한 내용은 문의로 안내드립니다.</p>
+        <a class="btn ghost sm rise" href="#contact" style="margin-top:20px">
+          OEM·ODM 상담 문의
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+        </a>
       </div>
 
       <div class="process rise">
@@ -1771,26 +1778,25 @@
           <span class="brand-sub">워시엘</span>
         </a>
         <p class="footer-desc">세제류 · 화장품 제조 및 유통<br>OEM · ODM</p>
+        <p class="footer-motto">모든 제품은 우리 가족이 사용한다는 마음으로 만듭니다</p>
       </div>
 
-      <div class="footer-cols">
-        <div class="footer-col">
-          <p class="footer-label">Contact</p>
-          <p><a class="footer-tel" href="tel:1833-9389">1833-9389</a></p>
-          <p><a class="footer-mail" href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98">gkwlsdkdl@naver.com</a></p>
-          <p><a class="footer-kakao" href="https://pf.kakao.com/_njZxmX" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.3l-1 3.3c-.1.3.2.5.4.4l3.8-2.4c.6.1 1.2.1 1.9.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.4 12 3.4z"/></svg>카카오톡 채널 상담
-          </a></p>
-        </div>
+      <div class="footer-col">
+        <p class="footer-label">Contact</p>
+        <p><a class="footer-tel" href="tel:1833-9389">1833-9389</a></p>
+        <p><a class="footer-mail" href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98">gkwlsdkdl@naver.com</a></p>
+        <p><a class="footer-kakao" href="https://pf.kakao.com/_njZxmX" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.3l-1 3.3c-.1.3.2.5.4.4l3.8-2.4c.6.1 1.2.1 1.9.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.4 12 3.4z"/></svg>카카오톡 채널 상담
+        </a></p>
+      </div>
 
-        <div class="footer-col">
-          <p class="footer-label">Company</p>
-          <p class="footer-legal"><b>주식회사 더블유앤에이치리빙</b> (W&amp;H LIVING CO.,Ltd.)</p>
-          <p class="footer-legal">대표 김혁진 · 송원석</p>
-          <p class="footer-legal">사업자등록번호 501-88-03565</p>
-          <p class="footer-legal">업태·종목 제조업 · 치약, 비누 및 기타 세제 제조업</p>
-          <p class="footer-legal">경기도 화성시 효행구 매송면 야목동길26번길 11</p>
-        </div>
+      <div class="footer-col">
+        <p class="footer-label">Company</p>
+        <p class="footer-legal"><b>주식회사 더블유앤에이치리빙</b> (W&amp;H LIVING CO.,Ltd.)</p>
+        <p class="footer-legal">대표 김혁진 · 송원석</p>
+        <p class="footer-legal">사업자등록번호 501-88-03565</p>
+        <p class="footer-legal">업태·종목 제조업 · 치약, 비누 및 기타 세제 제조업</p>
+        <p class="footer-legal">경기도 화성시 효행구 매송면 야목동길26번길 11</p>
       </div>
     </div>
 
