@@ -1,0 +1,2479 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F3D5E" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#061C2B" media="(prefers-color-scheme: dark)">
+<meta name="description" content="워시엘(wash:L) — 주식회사 더블유앤에이치리빙의 프리미엄 홈케어 브랜드. 세제류·화장품 제조 및 유통, OEM·ODM 문의 1833-9389.">
+<title>워시엘 (wash:L)</title>
+<meta name="naver-site-verification" content="f70ba555451d94babe4dc626fc17497eeeddff09" />
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="워시엘 (wash:L)">
+<meta property="og:title" content="워시엘 (wash:L) — 세제·화장품 제조 OEM·ODM">
+<meta property="og:description" content="모든 제품은 우리 가족이 사용한다는 마음으로 만듭니다. 주식회사 더블유앤에이치리빙의 프리미엄 홈케어 브랜드, 워시엘.">
+<meta property="og:url" content="https://wash-l.github.io/">
+<meta property="og:image" content="https://wash-l.github.io/images/brand-model.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  /* ---------------------------------------------------------------
+     wash:L — brand homepage (1차 시안)
+     Palette: clean blue & mint — ice-blue paper, deep blue header
+     --------------------------------------------------------------- */
+  :root{
+    --sans: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+            "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+    --serif: Hahmlet, "Nanum Myeongjo", "Apple SD Gothic Neo", serif;
+
+    /* clean blue & mint — 차가운 아이스블루 종이, 딥 블루 잉크 */
+    --paper:#F5FAFD;
+    --paper-2:#E6F3FB;
+    --mint-soft:#E8FAF4;
+    --card:#FFFFFF;
+    --input-bg:#F3FAFE;
+
+    --ink:#0A2536;
+    --ink-2:#3D5A6D;
+    --ink-3:#54748A;
+
+    --line:rgba(10,45,70,.13);
+    --line-soft:rgba(10,45,70,.075);
+    --line-strong:rgba(10,45,70,.30);
+
+    --accent:#0369A1;
+    --accent-bright:#0EA5E9;
+    --mint:#0F766E;
+    --mint-bright:#10B981;
+    --accent-ink:#0B5480;
+    --accent-soft:#D7EDF9;
+    --btn-bg:linear-gradient(118deg,#0B84C4 0%,#0EA5E9 46%,#10B981 100%);
+    --btn-fg:#FFFFFF;
+    --ring:rgba(14,165,233,.20);
+    --hl:rgba(16,185,129,.30);
+    --bad:#B0453A;
+    --bad-soft:rgba(176,69,58,.13);
+
+    --art-line:#0A3A52;
+    --art-fill:#F8FDFF;
+    --art-soft:rgba(14,165,233,.16);
+
+    --header-bg:linear-gradient(112deg,#0F3D5E 0%,#115C86 52%,#0B6E79 100%);
+    --footer-bg:linear-gradient(158deg,#08283A 0%,#0D3B54 55%,#0A4B4E 100%);
+
+    --shadow:0 24px 44px -30px rgba(12,32,48,.55);
+    --radius:22px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#071A26;
+      --paper-2:#0A2233;
+      --mint-soft:#072622;
+      --card:#0F2C3E;
+      --input-bg:rgba(255,255,255,.04);
+
+      --ink:#E6F1F7;
+      --ink-2:#A6BDCA;
+      --ink-3:#7F9AAA;
+
+      --line:rgba(230,241,247,.15);
+      --line-soft:rgba(230,241,247,.075);
+      --line-strong:rgba(230,241,247,.38);
+
+      --accent:#5CC8F5;
+      --accent-bright:#7DD3FC;
+      --mint:#34D399;
+      --mint-bright:#2DD4BF;
+      --accent-ink:#9BDDF7;
+      --accent-soft:rgba(92,200,245,.14);
+      --btn-bg:linear-gradient(118deg,#147BA8 0%,#0E93CE 48%,#0E9B78 100%);
+      --btn-fg:#FFFFFF;
+      --ring:rgba(92,200,245,.20);
+      --hl:rgba(52,211,153,.26);
+      --bad:#F0958C;
+      --bad-soft:rgba(240,149,140,.14);
+
+      --art-line:#DCE7EC;
+      --art-fill:rgba(255,255,255,.05);
+      --art-soft:rgba(125,211,252,.16);
+
+      --header-bg:linear-gradient(112deg,#061C2B 0%,#0B3A52 55%,#084C4A 100%);
+      --footer-bg:linear-gradient(158deg,#04141E 0%,#082C3E 55%,#073C3C 100%);
+
+      --shadow:0 26px 48px -32px rgba(0,0,0,.85);
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{
+    -webkit-text-size-adjust:100%;
+    scroll-behavior:smooth;
+  }
+  body{
+    margin:0;
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.72;
+    letter-spacing:-.012em;
+    word-break:keep-all;
+    color:var(--ink);
+    background:var(--paper);
+    overflow-x:clip;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  ::selection{background:var(--accent-soft);color:var(--ink)}
+  a{color:inherit}
+  img,svg,iframe{max-width:100%}
+  [hidden]{display:none !important}
+
+  .wrap{
+    width:100%;
+    max-width:1120px;
+    margin-inline:auto;
+    padding-inline:20px;
+  }
+  @media (min-width:760px){
+    .wrap{padding-inline:32px}
+  }
+  .skip{
+    position:absolute;left:-9999px;top:0;
+    background:var(--card);color:var(--ink);padding:10px 16px;border-radius:0 0 10px 0;z-index:99;
+  }
+  .skip:focus{left:0}
+
+  /* ---------- type ---------- */
+  .h1{
+    margin:0;
+    font-size:clamp(27px, 6.6vw, 48px);
+    line-height:1.3;
+    font-weight:800;
+    letter-spacing:-.038em;
+  }
+  .h1 .line{display:block}
+  .h2{
+    margin:0;
+    font-size:clamp(25px, 5.4vw, 42px);
+    line-height:1.34;
+    font-weight:800;
+    letter-spacing:-.036em;
+  }
+  .mark{
+    font-style:normal;
+    white-space:nowrap;
+    background-image:linear-gradient(transparent 62%, var(--hl) 62%, var(--hl) 94%, transparent 94%);
+    background-repeat:no-repeat;
+    background-size:100% 100%;
+    padding-inline:.06em;
+    border-radius:2px;
+  }
+  .eyebrow{
+    display:flex;align-items:center;gap:10px;
+    margin:0 0 16px;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.18em;
+    color:var(--ink-3);
+    text-transform:uppercase;
+  }
+  .eyebrow .bar{width:24px;height:1px;background:currentColor;opacity:.7;flex:none}
+  .lead{
+    margin:20px 0 0;
+    font-size:16px;
+    line-height:1.75;
+    color:var(--ink-2);
+    max-width:56ch;
+  }
+  .mini-label{
+    margin:0 0 12px;
+    font-size:11px;font-weight:700;letter-spacing:.18em;
+    color:var(--ink-3);text-transform:uppercase;
+  }
+  .note{
+    margin:16px 0 0;
+    font-size:12.5px;
+    line-height:1.7;
+    color:var(--ink-3);
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 22px;
+    border:1px solid transparent;
+    border-radius:999px;
+    background:var(--btn-bg);
+    color:var(--btn-fg);
+    font-family:inherit;
+    font-size:14.5px;font-weight:700;letter-spacing:-.01em;
+    text-decoration:none;
+    cursor:pointer;
+    transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, background .25s, color .25s, border-color .25s;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px -16px rgba(10,30,45,.65)}
+  .btn:active{transform:translateY(0)}
+  .btn.ghost{
+    background:transparent;color:var(--ink);border-color:var(--line);
+  }
+  .btn.ghost:hover{border-color:var(--line-strong);box-shadow:none}
+  .btn.sm{padding:9px 16px;font-size:13.5px}
+  .btn.full{width:100%}
+  .btn svg{width:16px;height:16px;flex:none}
+  :where(a,button,input,textarea):focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:50;
+    border-bottom:1px solid transparent;
+    transition:background .3s, border-color .3s;
+  }
+  .site-header.scrolled{
+    background:var(--paper);
+    background:color-mix(in srgb, var(--paper) 82%, transparent);
+    -webkit-backdrop-filter:saturate(160%) blur(14px);
+    backdrop-filter:saturate(160%) blur(14px);
+    border-bottom-color:var(--line);
+  }
+  .header-inner{
+    display:flex;align-items:center;gap:14px;
+    height:64px;
+  }
+  .brand{
+    display:inline-flex;align-items:center;gap:8px;
+    text-decoration:none;flex:none;
+  }
+  .brand-dot{width:20px;height:20px;fill:var(--accent);flex:none}
+  .brand-name{
+    font-size:17px;font-weight:800;letter-spacing:.035em;
+  }
+  .brand-sub{
+    font-size:10.5px;letter-spacing:.14em;color:var(--ink-3);
+    padding-left:10px;margin-left:2px;border-left:1px solid var(--line);
+    display:none;
+  }
+  @media (min-width:420px){.brand-sub{display:inline}}
+  .nav{
+    display:none;align-items:center;gap:24px;margin-left:auto;
+  }
+  .nav a{
+    font-size:13.5px;font-weight:600;color:var(--ink-2);text-decoration:none;
+    padding:6px 0;position:relative;
+  }
+  .nav a::after{
+    content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;
+    background:var(--accent);transition:right .3s cubic-bezier(.2,.7,.2,1);
+  }
+  .nav a:hover{color:var(--ink)}
+  .nav a:hover::after{right:0}
+  .header-cta{margin-left:auto}
+  @media (min-width:880px){
+    .header-inner{height:72px}
+    .nav{display:flex}
+    .header-cta{margin-left:8px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding-top:18px;
+    padding-bottom:8px;
+  }
+  .hero::before{
+    content:"";position:absolute;left:0;right:0;top:-10%;height:78%;
+    background:radial-gradient(58% 58% at 50% 32%, rgba(28,95,138,.10), transparent 72%);
+    pointer-events:none;
+  }
+  @media (prefers-color-scheme: dark){
+    .hero::before{background:radial-gradient(58% 58% at 50% 32%, rgba(132,192,224,.10), transparent 72%)}
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    gap:26px;
+    padding-top:22px;
+    padding-bottom:34px;
+  }
+  .hero-shot{order:2;margin:0;min-width:0}
+  .hero-figure{
+    margin:0;
+    border:1px solid var(--line);
+    border-radius:26px;
+    overflow:hidden;
+    background:var(--paper-2);
+    box-shadow:var(--shadow);
+  }
+  .hero-figure img{display:block;width:100%;height:auto}
+  .hero-meta{
+    display:flex;flex-wrap:wrap;gap:14px 26px;
+    list-style:none;margin:26px 0 0;padding:20px 0 0;
+    border-top:1px solid var(--line);
+  }
+  .hero-meta li{
+    font-size:13.5px;color:var(--ink-2);font-weight:600;
+  }
+  .hero-meta li span{
+    display:block;
+    font-size:10.5px;font-weight:600;letter-spacing:.16em;
+    color:var(--ink-3);margin-bottom:1px;
+  }
+  .hero-meta a{text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+  .hero-meta a:hover{color:var(--accent)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  @media (min-width:1000px){
+    .hero{padding-top:8px}
+    .hero-grid{
+      grid-template-columns:1.12fr .88fr;
+      align-items:center;
+      gap:44px;
+      padding-top:34px;
+      padding-bottom:56px;
+    }
+    .hero-shot{order:0}
+    .hero .eyebrow{margin-bottom:22px}
+  }
+
+  /* ---------- band ---------- */
+  .band{
+    overflow:hidden;
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--paper-2);
+    padding:13px 0;
+  }
+  .band-track{
+    display:flex;
+    width:max-content;
+    animation:marquee 38s linear infinite;
+  }
+  .band-seq{display:flex;align-items:center;flex:none}
+  .band-seq span{
+    font-size:11.5px;font-weight:700;letter-spacing:.2em;
+    color:var(--ink-2);white-space:nowrap;padding-inline:22px;
+    text-transform:uppercase;
+  }
+  .band-seq i{
+    width:5px;height:5px;border-radius:50%;
+    background:var(--accent);opacity:.55;flex:none;
+  }
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  .sec{
+    padding-block:clamp(56px, 9vw, 104px);
+    scroll-margin-top:82px;
+  }
+  .sec-head{max-width:740px;margin-bottom:clamp(26px,4vw,44px)}
+  .sec-head .lead{margin-top:18px}
+
+  /* ---------- brand ---------- */
+  .brand-grid{display:grid;gap:34px}
+  .brand-body p{margin:0 0 14px;color:var(--ink-2);font-size:15.5px}
+  .brand-body p strong{color:var(--ink);font-weight:700}
+  .quote{
+    margin:30px 0 0;
+    padding:24px 0 0;
+    border-top:1px solid var(--line);
+    font-family:var(--serif);
+    font-size:clamp(19px,3.6vw,25px);
+    line-height:1.62;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .quote::before{
+    content:"“";display:block;
+    font-size:34px;line-height:.6;color:var(--accent);margin-bottom:6px;
+  }
+  .brand-body p:last-of-type{margin-bottom:0}
+  .pillars{list-style:none;margin:30px 0 0;padding:0}
+  .pillar{
+    display:grid;grid-template-columns:44px 1fr;gap:14px;
+    padding:20px 0;
+    border-top:1px solid var(--line);
+  }
+  .pillar:last-child{border-bottom:1px solid var(--line)}
+  .pillar-num{
+    font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--accent);
+    padding-top:5px;
+  }
+  .pillar h3{margin:0 0 4px;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+  .pillar p{margin:0;font-size:14px;line-height:1.7;color:var(--ink-2)}
+  @media (min-width:880px){
+    .brand-grid{grid-template-columns:1fr 1fr;gap:64px}
+    .brand-sticky{position:sticky;top:104px;align-self:start}
+  }
+
+  /* ---------- products (horizontal carousel) ---------- */
+  .carousel{position:relative}
+  .product{
+    position:relative;
+    display:flex;flex-direction:column;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform .4s cubic-bezier(.2,.7,.2,1), border-color .4s, box-shadow .4s;
+  }
+  .product:hover{
+    transform:translateY(-5px);
+    border-color:var(--line-strong);
+    box-shadow:var(--shadow);
+  }
+  .product:focus-within{border-color:var(--accent)}
+  .product-shot{
+    position:relative;
+    aspect-ratio:4 / 5;
+    background:#E8E4DD;
+    overflow:hidden;
+  }
+  .product-shot img{
+    display:block;width:100%;height:100%;
+    object-fit:cover;object-position:center;
+    transition:transform .6s cubic-bezier(.2,.7,.2,1);
+  }
+  .product:hover .product-shot img{transform:scale(1.025)}
+  .product-no{
+    position:absolute;top:12px;left:14px;z-index:1;
+    padding:2px 9px 3px;
+    border:1px solid var(--line-soft);
+    border-radius:999px;
+    background:rgba(250,247,241,.85);
+    font-size:10px;font-weight:700;letter-spacing:.2em;
+    color:var(--ink-2);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+  }
+  .product-zoom{
+    position:absolute;right:12px;bottom:12px;z-index:1;
+    display:inline-flex;align-items:center;
+    padding:4px 10px 5px;
+    border:1px solid var(--line-soft);
+    border-radius:999px;
+    background:rgba(250,247,241,.9);
+    font-size:10.5px;font-weight:700;letter-spacing:.02em;
+    color:var(--ink);
+    -webkit-backdrop-filter:blur(6px);
+    backdrop-filter:blur(6px);
+    transition:background .25s;
+  }
+  .product:hover .product-zoom{background:#FFFDF8}
+  @media (prefers-color-scheme: dark){
+    .product-shot{background:#1A2A36}
+    .product-no,.product-zoom{
+      background:rgba(11,22,32,.78);
+      color:var(--ink);
+      border-color:rgba(236,241,244,.18);
+    }
+    .product:hover .product-zoom{background:rgba(19,35,48,.94)}
+  }
+  .product-open{
+    position:absolute;inset:0;z-index:2;
+    width:100%;height:100%;
+    margin:0;padding:0;border:0;border-radius:inherit;
+    background:transparent;
+    color:transparent;font:inherit;
+    cursor:pointer;
+  }
+  .product-open:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:-4px;
+  }
+  .product-body{padding:16px 18px 20px}
+  .product-tag{
+    margin:0 0 5px;
+    font-size:10px;font-weight:700;letter-spacing:.22em;
+    color:var(--accent);
+  }
+  .product-body h3{
+    margin:0 0 6px;font-size:16.5px;font-weight:800;letter-spacing:-.025em;
+  }
+  .product-desc{margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-2)}
+  .chips{
+    display:flex;flex-wrap:wrap;gap:6px;
+    list-style:none;margin:12px 0 0;padding:0;
+  }
+  .chips li{
+    padding:3px 9px 4px;
+    border:1px solid var(--line-soft);
+    border-radius:999px;
+    background:var(--paper-2);
+    font-size:10.5px;font-weight:600;letter-spacing:-.01em;
+    color:var(--ink-2);
+  }
+  .product-more{
+    display:inline-flex;align-items:center;gap:5px;
+    margin:15px 0 0;
+    font-size:12px;font-weight:700;color:var(--accent);
+  }
+  .product-more svg{width:12px;height:12px;flex:none}
+  .product-foot{
+    display:flex;align-items:flex-start;gap:8px;
+    margin-top:22px;padding-top:18px;
+    border-top:1px solid var(--line-soft);
+    font-size:12.5px;line-height:1.7;color:var(--ink-3);
+  }
+  .product-foot svg{width:14px;height:14px;flex:none;margin-top:3px;color:var(--accent)}
+
+  .product-track{
+    --cw:calc(100% - 56px);
+    display:flex;
+    gap:16px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    padding-block:14px 18px;
+    margin-block:-14px -18px;
+    cursor:grab;
+  }
+  .product-track::-webkit-scrollbar{display:none}
+  .product-track:focus-visible{outline:2px solid var(--accent);outline-offset:8px;border-radius:10px}
+  .product-track.is-dragging{cursor:grabbing;user-select:none;scroll-snap-type:none}
+  .product-track.is-dragging .product-open{cursor:grabbing}
+  .product-track > .product{
+    flex:0 0 var(--cw);
+    scroll-snap-align:start;
+  }
+  @media (min-width:640px){
+    .product-track{--cw:min(calc((100% - 32px) / 2.35), 420px)}
+    /* 데스크톱은 카드 중심 정렬 — 마지막 카드에서도 오른쪽에 빈자리가 남지 않는다 */
+    .product-track > .product{scroll-snap-align:center}
+  }
+  .product-track .product-body{display:flex;flex-direction:column;flex:1}
+  .product-track .product-more{margin-top:auto;padding-top:15px}
+
+  /* carousel controls */
+  .carousel-nav{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    margin-top:18px;
+  }
+  .carousel-arrows{display:flex;align-items:center;gap:8px}
+  .carousel-dots{display:flex;align-items:center;gap:8px}
+  .carousel-dot{
+    width:30px;height:30px;padding:0;
+    display:grid;place-items:center;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:transparent;
+    color:var(--ink-3);
+    font:inherit;font-size:11px;font-weight:700;letter-spacing:.02em;
+    cursor:pointer;
+    transition:background .25s,border-color .25s,color .25s,box-shadow .25s;
+  }
+  .carousel-dot:hover{border-color:var(--accent);color:var(--accent)}
+  .carousel-dot.is-active{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:var(--paper);
+    box-shadow:0 8px 18px -12px rgba(3,105,161,.9);
+  }
+  .carousel-arrow{
+    width:42px;height:42px;padding:0;
+    display:grid;place-items:center;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:var(--card);
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .25s,border-color .25s,color .25s,transform .25s,box-shadow .25s;
+  }
+  .carousel-arrow svg{width:16px;height:16px}
+  .carousel-arrow:hover:not(:disabled){
+    border-color:var(--accent);color:var(--accent);
+    transform:translateY(-1px);box-shadow:var(--shadow);
+  }
+  .carousel-arrow:active:not(:disabled){transform:none}
+  .carousel-arrow:disabled{opacity:.34;cursor:default}
+  .carousel-arrow:focus-visible,.carousel-dot:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* ---------- product detail modal ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:80;
+    display:grid;place-items:center;
+    padding:16px;
+    padding-bottom:calc(16px + env(safe-area-inset-bottom));
+  }
+  .modal-backdrop{
+    position:absolute;inset:0;
+    background:rgba(6,16,24,.62);
+    -webkit-backdrop-filter:blur(6px) saturate(120%);
+    backdrop-filter:blur(6px) saturate(120%);
+    animation:fade .25s ease both;
+  }
+  .modal-panel{
+    position:relative;
+    width:min(780px,100%);
+    max-height:calc(100vh - 32px);
+    max-height:calc(100svh - 32px);
+    overflow:auto;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:24px;
+    box-shadow:0 40px 90px -40px rgba(0,0,0,.7);
+    animation:pop .3s cubic-bezier(.2,.7,.2,1) both;
+  }
+  .modal-panel:focus{outline:none}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+  .modal-close{
+    width:38px;height:38px;border-radius:50%;
+    display:grid;place-items:center;
+    border:1px solid var(--line);
+    background:var(--card);
+    background:color-mix(in srgb, var(--card) 88%, transparent);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    color:var(--ink);cursor:pointer;
+    pointer-events:auto;
+  }
+  .modal-topbar{
+    position:sticky;top:0;z-index:3;
+    display:flex;justify-content:flex-end;
+    padding:10px 10px 0;
+    margin-bottom:-48px;
+    pointer-events:none;
+  }
+  .modal-close svg{width:15px;height:15px}
+  .modal-head{padding:20px 62px 0 22px}
+  .modal-head .product-tag{margin-bottom:7px}
+  .modal-head h3{margin:0 0 7px;font-size:clamp(20px,4.6vw,24px);font-weight:800;letter-spacing:-.03em}
+  .modal-head .product-desc{max-width:52ch;font-size:14px}
+  .modal-shots{display:grid;gap:12px;padding:18px 22px 0}
+  .modal-shots figure{margin:0}
+  .modal-shots .frame{
+    border:1px solid var(--line-soft);
+    border-radius:16px;
+    overflow:hidden;
+    background:#E8E4DD;
+  }
+  .modal-shots img{display:block;width:100%;height:auto}
+  .modal-shots figcaption{
+    margin-top:7px;
+    font-size:10.5px;font-weight:700;letter-spacing:.14em;
+    color:var(--ink-3);
+  }
+  @media (min-width:620px){
+    .modal-shots{grid-template-columns:1fr 1fr;gap:14px}
+  }
+  .modal-spec{
+    display:grid;gap:0;
+    margin:20px 22px 0;
+    border-top:1px solid var(--line);
+  }
+  .modal-spec div{
+    display:grid;grid-template-columns:82px 1fr;gap:12px;
+    padding:11px 0;border-bottom:1px solid var(--line-soft);
+    font-size:13.5px;
+  }
+  .modal-spec dt{color:var(--ink-3);font-size:11px;font-weight:700;letter-spacing:.1em;padding-top:3px}
+  .modal-spec dd{margin:0;color:var(--ink);font-weight:600;line-height:1.6}
+  .modal-foot{padding:18px 22px calc(24px + env(safe-area-inset-bottom))}
+  .modal-foot .note{margin:0 0 14px}
+  body.modal-open{overflow:hidden}
+
+  /* ---------- oem ---------- */
+  .oem-grid{display:grid;gap:38px}
+  .scope{margin-top:28px}
+  .scope-list{
+    display:grid;grid-template-columns:1fr 1fr;gap:11px 14px;
+    list-style:none;margin:0;padding:0;
+  }
+  .scope-list li{
+    display:flex;align-items:flex-start;gap:8px;
+    font-size:14px;color:var(--ink-2);font-weight:600;
+  }
+  .scope-list svg{width:15px;height:15px;flex:none;margin-top:4px;color:var(--accent)}
+  .process{
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:24px 20px 6px;
+  }
+  @media (min-width:640px){.process{padding:30px 30px 10px}}
+  .steps{list-style:none;margin:0;padding:0}
+  .steps li{
+    position:relative;
+    display:grid;grid-template-columns:38px 1fr;gap:14px;
+    padding-bottom:22px;
+  }
+  .steps li:not(:last-child)::after{
+    content:"";position:absolute;left:18px;top:38px;bottom:2px;width:1px;
+    background:var(--line);
+  }
+  .steps .dot{
+    width:36px;height:36px;border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--paper);
+    display:grid;place-items:center;
+    font-size:11px;font-weight:700;letter-spacing:.04em;
+    color:var(--accent);
+  }
+  .steps h3{margin:6px 0 2px;font-size:14.5px;font-weight:800;letter-spacing:-.02em}
+  .steps p{margin:0;font-size:13.5px;line-height:1.62;color:var(--ink-2)}
+  @media (min-width:880px){
+    .oem-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  }
+
+  /* ---------- location ---------- */
+  .loc-grid{display:grid;gap:18px}
+  .addr-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .addr{
+    margin:0;
+    font-size:clamp(17px,3.6vw,21px);
+    font-weight:800;
+    line-height:1.5;
+    letter-spacing:-.025em;
+    -webkit-user-select:text;
+    user-select:text;
+  }
+  .addr-sub{margin:6px 0 0;font-size:12.5px;letter-spacing:.04em;color:var(--ink-3)}
+  .addr-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .loc-facts{list-style:none;margin:16px 0 0;padding:0}
+  .loc-facts li{
+    display:flex;gap:14px;align-items:baseline;
+    padding:12px 0;border-bottom:1px solid var(--line-soft);
+    font-size:14px;color:var(--ink-2);
+  }
+  .loc-facts li:first-child{border-top:1px solid var(--line-soft)}
+  .loc-facts li span{
+    min-width:44px;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--ink-3);
+  }
+  .loc-facts a{text-decoration:none;color:var(--ink);font-weight:700}
+  .loc-facts a:hover{color:var(--accent)}
+  .map-frame{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    background:var(--paper-2);
+  }
+  .map-frame iframe{
+    display:block;width:100%;border:0;
+    height:clamp(240px, 46vw, 400px);
+  }
+  @media (min-width:880px){
+    .loc-grid{grid-template-columns:.86fr 1.14fr;gap:22px}
+    .map-frame{height:100%}
+    .map-frame iframe{height:100%;min-height:360px}
+  }
+
+  /* ---------- contact ---------- */
+  .contact-grid{display:grid;gap:28px}
+  .tel-big{
+    display:inline-flex;align-items:baseline;gap:12px;
+    margin:18px 0 0;text-decoration:none;
+    font-size:clamp(30px,7vw,46px);
+    font-weight:800;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink);
+    transition:color .25s;
+  }
+  .tel-big span{
+    font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--ink-3);
+  }
+  .tel-big:hover{color:var(--accent)}
+  .contact-mail{
+    display:inline-flex;align-items:baseline;gap:12px;
+    margin:6px 0 0;text-decoration:none;
+    font-size:clamp(15px,3.6vw,19px);
+    font-weight:700;letter-spacing:-.005em;
+    color:var(--ink-2);
+    overflow-wrap:anywhere;
+    transition:color .25s;
+  }
+  .contact-mail span{
+    font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--ink-3);
+  }
+  .contact-mail:hover{color:var(--accent)}
+  .contact-copy-row{margin:14px 0 0}
+  /* ---------- kakao channel ---------- */
+  .kakao-cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    margin:20px 0 0;padding:13px 24px;
+    border-radius:999px;
+    background:#FEE500;color:#191919;
+    font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    text-decoration:none;
+    box-shadow:0 14px 26px -18px rgba(10,30,45,.7);
+    transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, background .25s;
+  }
+  .kakao-cta svg{width:19px;height:19px;flex:none}
+  .kakao-cta:hover{transform:translateY(-1px);background:#FFE44D;box-shadow:0 16px 30px -18px rgba(10,30,45,.8)}
+  .kakao-cta:active{transform:translateY(0)}
+  .kakao-note{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-3)}
+  .kakao-note b{color:var(--ink);font-weight:700}
+  .contact-points{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+  .contact-points li{display:flex;gap:10px;font-size:14px;color:var(--ink-2)}
+  .contact-points svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--accent)}
+  .contact-points a{color:var(--ink);font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+  .contact-points a:hover{color:var(--accent)}
+
+  .form-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:24px;
+    padding:22px;
+    box-shadow:var(--shadow);
+  }
+  @media (min-width:640px){.form-card{padding:32px}}
+  .field{margin-bottom:16px}
+  .field label{
+    display:flex;align-items:center;gap:7px;
+    margin-bottom:7px;
+    font-size:12.5px;font-weight:700;color:var(--ink-2);
+  }
+  .req{
+    font-size:9.5px;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);
+    border:1px solid currentColor;border-radius:4px;
+    padding:0 4px;line-height:1.6;opacity:.85;
+  }
+  .field input,.field textarea{
+    display:block;width:100%;
+    font-family:inherit;
+    font-size:16px;
+    line-height:1.5;
+    letter-spacing:-.01em;
+    color:var(--ink);
+    background:var(--input-bg);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:12px 14px;
+    transition:border-color .2s, box-shadow .2s, background .2s;
+  }
+  .field textarea{resize:vertical;min-height:118px;line-height:1.65}
+  .field input::placeholder,.field textarea::placeholder{color:var(--ink-3);opacity:.85}
+  .field input:focus,.field textarea:focus{
+    outline:none;
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px var(--ring);
+  }
+  .field.bad input,.field.bad textarea{
+    border-color:var(--bad);
+    box-shadow:0 0 0 3px var(--bad-soft);
+  }
+  .err{margin:6px 0 0;font-size:12px;color:var(--bad);line-height:1.5}
+  .err:empty{display:none}
+  .form-note{
+    margin:14px 0 0;text-align:center;
+    font-size:11.5px;line-height:1.6;color:var(--ink-3);
+  }
+  .success{text-align:center;padding:10px 2px 4px}
+  .success .check{
+    width:56px;height:56px;border-radius:50%;
+    margin:0 auto 16px;
+    display:grid;place-items:center;
+    background:var(--accent-soft);
+    color:var(--accent-ink);
+  }
+  .success .check svg{width:26px;height:26px}
+  .success h3{margin:0 0 8px;font-size:20px;font-weight:800;letter-spacing:-.025em}
+  .success > p{margin:0 auto;max-width:44ch;font-size:13px;line-height:1.7;color:var(--ink-2)}
+  .summary{
+    margin:22px 0;
+    text-align:left;
+    border-top:1px solid var(--line);
+  }
+  .summary div{
+    display:grid;grid-template-columns:78px 1fr;gap:12px;
+    padding:10px 0;border-bottom:1px solid var(--line-soft);
+    font-size:13.5px;
+  }
+  .summary dt{color:var(--ink-3);font-size:12px;font-weight:700;letter-spacing:.06em}
+  .summary dd{margin:0;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+  .summary dd.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .success .btn{margin-top:2px}
+  .success .btn + .form-note{margin-top:10px}
+  .success .btn.ghost{margin-top:12px}
+  .success.failed .check{background:var(--bad-soft);color:var(--bad)}
+  .success.failed .check svg{display:none}
+  .success.failed .check::after{content:"!";font-size:26px;font-weight:800;line-height:1}
+  .btn[disabled]{opacity:.62;cursor:progress;transform:none;box-shadow:none}
+  .success #mailto-inquiry{margin-top:6px}
+  @media (min-width:880px){
+    .contact-grid{grid-template-columns:.82fr 1.18fr;gap:56px;align-items:start}
+  }
+
+  /* ---------- footer ---------- */
+  .site-footer{
+    border-top:1px solid var(--line);
+    background:var(--paper-2);
+    padding:34px 0 calc(96px + env(safe-area-inset-bottom));
+  }
+  .footer-inner{display:flex;flex-direction:column;gap:22px}
+  .footer-brand .brand-name{font-size:15.5px}
+  .footer-desc{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+  .footer-company{margin:6px 0 0;font-size:12.5px;font-weight:700;color:var(--ink)}
+  .footer-info{font-size:12.5px;line-height:1.8;color:var(--ink-3)}
+  .footer-info a{font-weight:800;color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.02em}
+  .footer-info a:hover{color:var(--accent)}
+  .footer-info .footer-mail{font-size:13px;letter-spacing:.01em;overflow-wrap:anywhere}
+  .footer-info .footer-kakao{display:inline-flex;align-items:center;gap:7px;font-size:13.5px}
+  .footer-info .footer-kakao svg{width:14px;height:14px;flex:none;color:#FEE500}
+  .footer-info .footer-kakao:hover svg{color:#FFE44D}
+  .footer-info p{margin:3px 0 0}
+  .footer-legal{margin:10px 0 0;font-size:11.5px;line-height:1.85;letter-spacing:.01em;color:var(--ink-2)}
+  .footer-legal b{color:var(--ink);font-weight:700}
+  .footer-copy{margin:8px 0 0;font-size:11.5px;letter-spacing:.04em}
+  @media (min-width:760px){
+    .footer-inner{flex-direction:row;justify-content:space-between;align-items:flex-end}
+  }
+  @media (min-width:880px){
+    .site-footer{padding-bottom:44px}
+  }
+
+  /* ---------- mobile action bar ---------- */
+  .dock{
+    position:fixed;left:0;right:0;bottom:0;z-index:45;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;
+    padding:10px 16px;
+    padding-bottom:calc(10px + env(safe-area-inset-bottom));
+    background:var(--paper);
+    background:color-mix(in srgb, var(--paper) 86%, transparent);
+    -webkit-backdrop-filter:saturate(160%) blur(16px);
+    backdrop-filter:saturate(160%) blur(16px);
+    border-top:1px solid var(--line);
+  }
+  .dock .btn{padding:12px 10px;font-size:13px;gap:6px}
+  .dock .btn svg{width:15px;height:15px}
+  .dock .kakao-btn{background:#FEE500;color:#191919;border-color:#FEE500}
+  .dock .kakao-btn:hover{box-shadow:0 10px 20px -14px rgba(10,30,45,.65)}
+  @media (min-width:880px){.dock{display:none}}
+
+  /* ---------- toast ---------- */
+  .toast{
+    position:fixed;left:50%;z-index:60;
+    bottom:calc(88px + env(safe-area-inset-bottom));
+    transform:translate(-50%, 14px);
+    max-width:min(420px, calc(100vw - 40px));
+    padding:12px 18px;
+    border-radius:18px;
+    background:var(--ink);
+    color:var(--paper);
+    font-size:13px;font-weight:600;letter-spacing:-.01em;line-height:1.5;
+    text-align:center;
+    box-shadow:0 18px 34px -18px rgba(0,0,0,.55);
+    opacity:0;pointer-events:none;
+    transition:opacity .3s, transform .3s cubic-bezier(.2,.7,.2,1);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (min-width:880px){.toast{bottom:28px}}
+
+  /* ---------- motion ---------- */
+  .js .rise{opacity:0}
+  .js .rise.in{
+    opacity:1;
+    animation:rise .8s cubic-bezier(.2,.7,.2,1) var(--d,0s) backwards;
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(16px)}
+    to{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .js .rise{opacity:1 !important;transform:none !important}
+    .js .rise.in{animation:none !important}
+    .band-track{animation:none}
+    .btn,.product{transition:none}
+    .product-shot img{transition:none}
+    .modal-panel,.modal-backdrop{animation:none !important}
+  }
+  /* ===============================================================
+     CLEAN BLUE & MINT — 2026-12 색감 테마
+     연한 아이스블루 · 소프트 민트 섹션 리듬, 딥 클린블루 헤더
+     =============================================================== */
+
+  /* ---------- header: deep clean blue bar ---------- */
+  .site-header{
+    background:var(--header-bg);
+    color:#FFFFFF;
+    border-bottom-color:rgba(255,255,255,.12);
+  }
+  .site-header.scrolled{
+    background:var(--header-bg);
+    border-bottom-color:rgba(255,255,255,.18);
+    box-shadow:0 16px 34px -26px rgba(3,22,36,.9);
+  }
+  .site-header .brand-dot{fill:#7DE3CB}
+  .site-header .brand-name{color:#FFFFFF}
+  .site-header .brand-sub{color:rgba(255,255,255,.80);border-left-color:rgba(255,255,255,.28)}
+  .site-header .nav a{color:rgba(255,255,255,.88)}
+  .site-header .nav a:hover{color:#FFFFFF}
+  .site-header .nav a::after{background:linear-gradient(90deg,#7DD3FC,#34D399)}
+  .site-header .header-cta{
+    background:#FFFFFF;
+    color:#0F3D5E;
+    box-shadow:0 10px 22px -16px rgba(0,0,0,.55);
+  }
+  .site-header .header-cta:hover{background:#EAF8FF;color:#0B5480}
+  .site-header :where(a,button):focus-visible{outline-color:#9BE7FF}
+
+  /* ---------- hero · band: ice blue with mint bloom ---------- */
+  .hero{background:linear-gradient(180deg,#E6F5FD 0%,#F3FAFE 58%,var(--paper) 100%)}
+  .hero::before{
+    background:
+      radial-gradient(46% 56% at 20% 16%, rgba(14,165,233,.18), transparent 72%),
+      radial-gradient(44% 52% at 80% 44%, rgba(16,185,129,.15), transparent 74%);
+  }
+  .band{background:linear-gradient(90deg,#DFF2FC 0%,#E4F8F5 52%,#E8FAF3 100%)}
+  .band-seq i{background:var(--mint-bright);opacity:.75}
+
+  /* ---------- section rhythm ---------- */
+  #brand{background:linear-gradient(180deg,#FFFFFF 0%,var(--paper) 100%)}
+  #products{background:var(--paper-2)}
+  #oem{background:var(--mint-soft)}
+  #location{background:linear-gradient(180deg,#FFFFFF 0%,#F0FAFE 100%)}
+  #contact{background:linear-gradient(176deg,#E9F6FD 0%,#E7FAF5 100%)}
+
+  /* ---------- accents ---------- */
+  .pillar-num{color:var(--mint)}
+  .chips li{background:#EAF7FD;border-color:rgba(14,165,233,.16)}
+  .product-no,.product-zoom{background:rgba(255,255,255,.9);border-color:rgba(14,165,233,.18)}
+  .product:hover .product-zoom{background:#FFFFFF}
+  .product-shot,.modal-shots .frame{background:linear-gradient(160deg,#E1F1FA 0%,#DEF6F0 100%)}
+  .form-card{border-color:rgba(14,165,233,.16);box-shadow:0 30px 60px -42px rgba(6,58,84,.55)}
+  .process{
+    background:linear-gradient(170deg,#FFFFFF 0%,#F1FBF8 100%);
+    border-color:rgba(15,118,110,.18);
+    box-shadow:0 20px 40px -34px rgba(6,60,70,.45);
+  }
+  .steps .dot{background:#FFFFFF;border-color:rgba(15,118,110,.22);color:var(--mint)}
+  .quote::before{color:var(--accent-bright)}
+
+  /* ---------- footer: deep navy-teal bookend ---------- */
+  .site-footer{
+    background:var(--footer-bg);
+    border-top:0;
+    color:#C7DFEA;
+  }
+  .site-footer .brand-dot{fill:#5EEAD4}
+  .site-footer .brand-name{color:#FFFFFF}
+  .site-footer .brand-sub{color:rgba(255,255,255,.72);border-left-color:rgba(255,255,255,.25)}
+  .footer-desc{color:#B6D3E0}
+  .footer-company{color:#FFFFFF}
+  .footer-info{color:#A6C6D5}
+  .footer-info a{color:#FFFFFF}
+  .footer-info a:hover{color:#5EEAD4}
+  .footer-legal{color:#A6C6D5}
+  .footer-legal b{color:#FFFFFF}
+  .footer-copy{color:#8FB4C6}
+
+  @media (prefers-color-scheme: dark){
+    .hero{background:linear-gradient(180deg,#0A2333 0%,var(--paper) 60%)}
+    .hero::before{
+      background:
+        radial-gradient(46% 56% at 20% 16%, rgba(92,200,245,.16), transparent 72%),
+        radial-gradient(44% 52% at 80% 44%, rgba(52,211,153,.13), transparent 74%);
+    }
+    .band{background:linear-gradient(90deg,#0A2838 0%,#092E2C 100%)}
+    #brand{background:linear-gradient(180deg,#0B2434 0%,var(--paper) 100%)}
+    #products{background:#0A2233}
+    #oem{background:#072622}
+    #location{background:linear-gradient(180deg,#0B2434 0%,var(--paper) 100%)}
+    #contact{background:linear-gradient(176deg,#0A2434 0%,#06211F 100%)}
+    .chips li{background:rgba(255,255,255,.05);border-color:rgba(125,211,252,.16)}
+    .product-shot,.modal-shots .frame{background:#0E2A38}
+    .product-no,.product-zoom{background:rgba(11,28,40,.8);border-color:rgba(255,255,255,.18)}
+    .product:hover .product-zoom{background:rgba(15,44,62,.95)}
+    .form-card{border-color:rgba(125,211,252,.18);box-shadow:var(--shadow)}
+    .process{
+      background:linear-gradient(170deg,#0F2C3E 0%,#082A28 100%);
+      border-color:rgba(45,212,191,.20);
+      box-shadow:none;
+    }
+    .steps .dot{background:#0C2434;border-color:rgba(125,211,252,.25);color:var(--accent)}
+    .site-header .header-cta{background:#EAF8FF;color:#0B3A52}
+    .footer-desc{color:#A9C8D6}
+  }
+
+  /* ===============================================================
+     BRAND CAMPAIGN PHOTO — 히어로 브랜드 화보 프레임
+     클린 블루 · 민트 그라데이션 테두리로 사진을 감싸는 프레임
+     =============================================================== */
+  .hero-shot{position:relative}
+  .hero-figure{
+    position:relative;
+    padding:10px;
+    border:0;
+    border-radius:30px;
+    background:linear-gradient(148deg,#CDE9FB 0%,#F1FBFF 33%,#E6FAF3 67%,#A6EFDA 100%);
+    box-shadow:
+      0 38px 66px -38px rgba(6,58,84,.62),
+      0 0 0 1px rgba(14,165,233,.12);
+  }
+  .hero-figure::after{
+    content:"";
+    position:absolute;inset:10px;
+    border-radius:21px;
+    pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.72);
+  }
+  .hero-figure img{
+    border-radius:21px;
+    background:#DCEFF9;
+  }
+  @media (prefers-color-scheme: dark){
+    .hero-figure{
+      background:linear-gradient(148deg,#12455F 0%,#0D3346 34%,#0B3A39 68%,#0F5B4C 100%);
+      box-shadow:
+        0 38px 66px -40px rgba(0,0,0,.9),
+        0 0 0 1px rgba(125,211,252,.18);
+    }
+    .hero-figure::after{box-shadow:inset 0 0 0 1px rgba(230,241,247,.16)}
+    .hero-figure img{background:#0E2A38}
+  }
+
+  /* ===============================================================
+     2026-12 마감 다듬기 — 타이포 리듬 · 섹션 경계 · 라이프스타일 · 컨트롤
+     =============================================================== */
+
+  /* ---------- type rhythm ---------- */
+  .h2,.addr{text-wrap:balance}
+  .sec-head .lead{max-width:54ch}
+  .sec-head .eyebrow{margin-bottom:18px}
+  .quote{text-wrap:pretty}
+
+  /* ---------- section edges ---------- */
+  #daily{background:var(--paper)}
+  #oem{background:linear-gradient(180deg,#E9FBF5 0%,#DDF5EC 100%)}
+  #location{background:linear-gradient(180deg,#FFFFFF 0%,#F8FCFE 58%,#EFF8FC 100%)}
+  @media (prefers-color-scheme: dark){
+    #daily{background:var(--paper)}
+    #oem{background:linear-gradient(180deg,#072622 0%,#062020 100%)}
+    #location{background:linear-gradient(180deg,#0B2434 0%,var(--paper) 100%)}
+  }
+
+  /* ---------- hero fine polish ---------- */
+  .hero{padding-top:12px}
+  .hero-meta{gap:14px 30px}
+  .hero-meta li span{letter-spacing:.17em}
+  .hero-meta li:first-child span{color:var(--accent)}
+
+  /* ---------- daily / lifestyle ---------- */
+  .daily-grid{
+    list-style:none;
+    margin:clamp(24px,3.4vw,38px) 0 0;
+    padding:0;
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  }
+  .daily-card{display:flex;flex-direction:column;min-width:0}
+  .daily-card:first-child{grid-column:1 / -1}
+  .daily-shot{
+    position:relative;margin:0;overflow:hidden;
+    border:1px solid var(--line);border-radius:20px;
+    background:var(--paper-2);
+    box-shadow:0 26px 46px -36px rgba(9,44,66,.5);
+  }
+  .daily-shot img{
+    display:block;width:100%;height:100%;
+    aspect-ratio:4 / 5;object-fit:cover;
+    transition:transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .daily-card:hover .daily-shot img{transform:scale(1.022)}
+  .daily-cap{
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+    margin:12px 2px 0;
+  }
+  .daily-cap b{
+    font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .daily-cap span{font-size:12.5px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em}
+  @media (min-width:700px){
+    .daily-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+    .daily-card:first-child{grid-column:auto}
+    .daily-cap span{font-size:13.5px}
+  }
+  @media (prefers-color-scheme: dark){
+    .daily-shot{box-shadow:0 26px 46px -34px rgba(0,0,0,.9)}
+  }
+
+  /* ---------- carousel controls ---------- */
+  .carousel-nav{
+    display:flex;align-items:center;gap:14px;
+    margin-top:22px;
+    padding-top:16px;
+    border-top:1px solid var(--line-soft);
+  }
+  .carousel-count{
+    margin:0;flex:none;
+    display:inline-flex;align-items:baseline;gap:6px;
+    font-size:11px;font-weight:600;letter-spacing:.14em;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink-3);
+  }
+  .carousel-count b{font-weight:800;color:var(--ink);letter-spacing:.06em}
+  .carousel-count i{font-style:normal;opacity:.7}
+  .carousel-arrows{display:flex;align-items:center;gap:8px;flex:none}
+  .carousel-dots{display:flex;align-items:center;gap:2px;margin-inline:auto}
+  .carousel-dot{
+    width:34px;height:28px;padding:0;
+    display:grid;place-items:center;
+    border:0;border-radius:999px;
+    background:transparent;
+    font:inherit;font-size:0;line-height:0;color:transparent;
+    cursor:pointer;
+  }
+  .carousel-dot::before{
+    content:"";display:block;
+    width:18px;height:3px;border-radius:999px;
+    background:var(--line-strong);opacity:.5;
+    transition:width .35s cubic-bezier(.2,.7,.2,1),background .3s,opacity .3s;
+  }
+  .carousel-dot:hover::before{opacity:.85}
+  .carousel-dot.is-active::before{
+    width:32px;opacity:1;
+    background:linear-gradient(90deg,var(--accent-bright),var(--mint-bright));
+  }
+  .carousel-arrow{
+    border-color:var(--line);
+    background:var(--card);
+    box-shadow:0 10px 22px -18px rgba(9,44,66,.6);
+  }
+  .carousel-arrow:disabled{box-shadow:none}
+  @media (max-width:479px){
+    .carousel-count{display:none}
+    .carousel-dots{margin-inline:0}
+    .carousel-arrows{margin-left:auto}
+  }
+
+  /* ---------- contact form ---------- */
+  .field-row{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+  .field-row .field{margin-bottom:0}
+  @media (min-width:560px){
+    .field-row{grid-template-columns:1fr 1fr}
+  }
+  .form-card{padding:22px}
+  @media (min-width:640px){.form-card{padding:30px 32px 32px}}
+
+  /* ---------- footer ---------- */
+  .site-footer{padding:46px 0 calc(96px + env(safe-area-inset-bottom))}
+  @media (min-width:880px){.site-footer{padding-block:56px 36px}}
+  .footer-top{display:grid;gap:32px}
+  .footer-logo{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;text-decoration:none}
+  .footer-logo .brand-name{font-size:16.5px;letter-spacing:.04em}
+  .footer-logo .brand-sub{display:inline;font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.68);border-left:1px solid rgba(255,255,255,.24);padding-left:10px;margin-left:1px}
+  .footer-desc{margin:0;font-size:12.5px;line-height:1.8;color:#B6D3E0}
+  .footer-cols{display:grid;gap:26px}
+  .footer-label{margin:0 0 12px;font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.44)}
+  .footer-col p{margin:0 0 5px;font-size:12.5px;line-height:1.8;color:#A6C6D5}
+  .footer-col p:last-child{margin-bottom:0}
+  .footer-tel{font-size:20px;font-weight:800;letter-spacing:.01em;color:#FFFFFF;text-decoration:none;font-variant-numeric:tabular-nums}
+  .footer-tel:hover{color:#5EEAD4}
+  .footer-mail{font-size:13px;font-weight:600;color:#FFFFFF;text-decoration:none;overflow-wrap:anywhere}
+  .footer-mail:hover{color:#5EEAD4}
+  .footer-kakao{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#FFFFFF;text-decoration:none}
+  .footer-kakao svg{width:14px;height:14px;flex:none;color:#FEE500}
+  .footer-kakao:hover{color:#5EEAD4}
+  .footer-legal b{font-weight:700;color:#FFFFFF}
+  .footer-bottom{margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+  .footer-copy{margin:0;font-size:11px;letter-spacing:.05em;color:#8FB4C6}
+  @media (min-width:640px){
+    .footer-cols{grid-template-columns:auto auto;gap:64px}
+  }
+  @media (min-width:880px){
+    .footer-top{grid-template-columns:1fr auto;align-items:start;gap:72px}
+  }
+
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="워시엘 홈으로">
+      <svg class="brand-dot" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="9.5" cy="14" r="6.2"/>
+        <circle cx="18" cy="7.5" r="3.2"/>
+      </svg>
+      <span class="brand-name">wash:L</span>
+      <span class="brand-sub">워시엘</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#brand">브랜드</a>
+      <a href="#products">제품</a>
+      <a href="#oem">OEM·ODM</a>
+      <a href="#location">오시는 길</a>
+    </nav>
+    <a class="btn sm header-cta" href="#contact">문의하기</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow rise"><span class="bar"></span>세제 · 화장품 제조 및 유통</p>
+        <h1 class="h1 rise" style="--d:.06s">
+          <span class="line">모든 제품은</span>
+          <span class="line">우리 가족이 사용한다는</span>
+          <span class="line"><em class="mark">마음으로</em> 만듭니다</span>
+        </h1>
+        <p class="lead rise" style="--d:.12s">
+          워시엘은 주식회사 더블유앤에이치리빙의 프리미엄 홈케어 브랜드입니다.
+          세탁세제부터 주방세제까지, 기획부터 생산·납품까지 함께 완성합니다.
+        </p>
+        <div class="cta-row rise" style="--d:.18s">
+          <a class="btn" href="#contact">
+            OEM·ODM 문의
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </a>
+          <a class="btn ghost" href="#products">제품 라인업</a>
+        </div>
+        <ul class="hero-meta rise" style="--d:.24s">
+          <li><span>대표 문의</span><a href="tel:1833-9389">1833-9389</a></li>
+          <li><span>이메일</span>gkwlsdkdl@naver.com</li>
+          <li><span>소재</span>경기도 화성시 효행구 매송면</li>
+          <li><span>구분</span>B2B · OEM · ODM</li>
+        </ul>
+      </div>
+
+      <figure class="hero-shot rise" style="--d:.08s">
+        <div class="hero-figure">
+          <img src="images/brand-model.jpg" width="1348" height="1167" fetchpriority="high" decoding="async"
+               alt="워시엘 브랜드 화보 — 브랜드 모델이 캡슐세제, 세탁세제, 주방세제, 섬유유연제 4종 제품과 함께한 모습">
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= BAND ================= -->
+  <div class="band" aria-hidden="true">
+    <div class="band-track">
+      <div class="band-seq">
+        <span>wash:L</span><i></i><span>세제 · 화장품</span><i></i><span>OEM / ODM</span><i></i><span>B2B 유통</span><i></i><span>경기 화성</span><i></i><span>(주)더블유앤에이치리빙</span><i></i>
+      </div>
+      <div class="band-seq">
+        <span>wash:L</span><i></i><span>세제 · 화장품</span><i></i><span>OEM / ODM</span><i></i><span>B2B 유통</span><i></i><span>경기 화성</span><i></i><span>(주)더블유앤에이치리빙</span><i></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= BRAND ================= -->
+  <section class="sec" id="brand">
+    <div class="wrap brand-grid">
+      <div class="brand-sticky">
+        <p class="eyebrow rise"><span class="bar"></span>01 — 회사 소개</p>
+        <h2 class="h2 rise">가족이 쓰는 기준,<br>제품에 담습니다</h2>
+        <blockquote class="quote rise">모든 제품은 우리 가족이 사용한다는 마음으로 만듭니다</blockquote>
+      </div>
+
+      <div class="brand-body">
+        <p class="rise">
+          워시엘(wash:L)은 <strong>주식회사 더블유앤에이치리빙(W&amp;H LIVING CO.,Ltd.)</strong>이 전개하는
+          프리미엄 홈케어 브랜드입니다. 세제류와 화장품을 제조하고 유통하며,
+          매일 손에 닿는 제품일수록 좋은 문구보다 쓰는 사람의 경험이 중요하다고 믿습니다.
+        </p>
+        <p class="rise" style="--d:.05s">
+          그래서 원료와 배합의 기준을 먼저 세우고, 같은 품질이 반복되도록 생산을 관리합니다.
+          브랜드의 제품을 함께 만들 때도 출발점은 같습니다. 우리 가족이 쓸 수 있는가.
+        </p>
+
+        <ul class="pillars">
+          <li class="pillar rise">
+            <span class="pillar-num">01</span>
+            <div>
+              <h3>기준</h3>
+              <p>매일 쓰는 물건일수록 원료와 배합의 기준을 먼저 세웁니다.</p>
+            </div>
+          </li>
+          <li class="pillar rise" style="--d:.05s">
+            <span class="pillar-num">02</span>
+            <div>
+              <h3>일관</h3>
+              <p>한 번의 품질이 아니라, 같은 품질이 반복되도록 관리합니다.</p>
+            </div>
+          </li>
+          <li class="pillar rise" style="--d:.1s">
+            <span class="pillar-num">03</span>
+            <div>
+              <h3>동행</h3>
+              <p>브랜드의 기획 의도에서 출발해 납품까지 함께 갑니다.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DAILY ================= -->
+  <section class="sec" id="daily">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rise"><span class="bar"></span>02 — 브랜드 라이프</p>
+        <h2 class="h2 rise">가족의 하루가 지나는 자리</h2>
+        <p class="lead rise">세탁실과 주방, 옷장. 워시엘이 놓이는 곳은 늘 가족의 일상입니다. 좋은 제품은 그 자리에서 조용히 제 몫을 합니다.</p>
+      </div>
+
+      <ul class="daily-grid">
+        <li class="daily-card rise">
+          <figure class="daily-shot">
+            <img src="images/lifestyle-laundry.jpg" width="1000" height="1250" loading="lazy" decoding="async"
+                 alt="햇살 드는 세탁실 선반 위에 놓인 워시엘 액체세탁세제와 가지런히 개어 둔 흰 수건">
+          </figure>
+          <figcaption class="daily-cap"><b>Laundry</b><span>햇살 드는 세탁실, 액체세탁세제</span></figcaption>
+        </li>
+        <li class="daily-card rise" style="--d:.08s">
+          <figure class="daily-shot">
+            <img src="images/lifestyle-kitchen.jpg" width="1000" height="1250" loading="lazy" decoding="async"
+                 alt="햇살이 드는 주방 대리석 조리대 위에 놓인 워시엘 주방세제와 사과, 유리컵">
+          </figure>
+          <figcaption class="daily-cap"><b>Kitchen</b><span>설거지 끝의 개운함, 주방세제</span></figcaption>
+        </li>
+        <li class="daily-card rise" style="--d:.16s">
+          <figure class="daily-shot">
+            <img src="images/lifestyle-linen.jpg" width="1000" height="1250" loading="lazy" decoding="async"
+                 alt="린넨 수건과 니트를 가지런히 쌓아 둔 옷장 선반 위의 워시엘 섬유유연제">
+          </figure>
+          <figcaption class="daily-cap"><b>Linen</b><span>옷장에 남는 결, 섬유유연제</span></figcaption>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTS ================= -->
+  <section class="sec" id="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rise"><span class="bar"></span>03 — 제품 라인업</p>
+        <h2 class="h2 rise">생활에 닿는 네 가지</h2>
+        <p class="lead rise">액체세탁세제, 캡슐세제, 섬유유연제, 주방세제. 워시엘 프리미엄 컬렉션의 네 가지입니다. 옆으로 넘겨 살펴보고, 제품을 누르면 앞면과 뒷면, 라벨 기준 상세 스펙을 볼 수 있습니다.</p>
+      </div>
+
+      <div class="carousel rise" data-carousel aria-roledescription="캐러셀" aria-label="워시엘 제품 4종">
+        <div class="product-track" data-track tabindex="0" role="group" aria-label="제품 목록 — 좌우로 넘겨 보세요">
+          <article class="product">
+            <div class="product-shot">
+              <span class="product-no">01</span>
+              <img src="images/liquid-detergent-front.jpg" width="720" height="900" loading="lazy" decoding="async"
+                   alt="워시엘 액체세탁세제 1.85L 파우치 앞면">
+              <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
+            </div>
+            <div class="product-body">
+              <p class="product-tag">Liquid</p>
+              <h3>워시엘 액체세탁세제</h3>
+              <p class="product-desc">초고농축 액체세탁세제. 1.85L, 드럼·일반 겸용.</p>
+              <ul class="chips" aria-label="주요 특징">
+                <li>포근한 코튼향</li>
+                <li>피부자극지수 0.0</li>
+                <li>13종 유해성분 무첨가</li>
+              </ul>
+              <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </p>
+            </div>
+            <button class="product-open" type="button" data-product="liquid" aria-label="워시엘 액체세탁세제 상세 정보 보기"></button>
+          </article>
+          <article class="product">
+            <div class="product-shot">
+              <span class="product-no">02</span>
+              <img src="images/capsule-detergent-front.jpg" width="720" height="900" loading="lazy" decoding="async"
+                   alt="워시엘 캡슐세제 360g 파우치 앞면">
+              <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
+            </div>
+            <div class="product-body">
+              <p class="product-tag">Capsule</p>
+              <h3>워시엘 캡슐세제</h3>
+              <p class="product-desc">한 알로 끝내는 초고농축 캡슐세제. 360g, 12g × 30개입.</p>
+              <ul class="chips" aria-label="주요 특징">
+                <li>어린이보호포장</li>
+                <li>피부자극지수 0.0</li>
+                <li>포근한 코튼향</li>
+              </ul>
+              <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </p>
+            </div>
+            <button class="product-open" type="button" data-product="capsule" aria-label="워시엘 캡슐세제 상세 정보 보기"></button>
+          </article>
+          <article class="product">
+            <div class="product-shot">
+              <span class="product-no">03</span>
+              <img src="images/fabric-softener-front.jpg" width="720" height="900" loading="lazy" decoding="async"
+                   alt="워시엘 섬유유연제 1.85L 파우치 앞면">
+              <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
+            </div>
+            <div class="product-body">
+              <p class="product-tag">Softener</p>
+              <h3>워시엘 섬유유연제</h3>
+              <p class="product-desc">세탁 마지막 단계에 더하는 초고농축 섬유유연제. 1.85L.</p>
+              <ul class="chips" aria-label="주요 특징">
+                <li>에센셜·티트리 오일</li>
+                <li>민감 피부 저자극</li>
+                <li>13종 유해성분 무첨가</li>
+              </ul>
+              <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </p>
+            </div>
+            <button class="product-open" type="button" data-product="softener" aria-label="워시엘 섬유유연제 상세 정보 보기"></button>
+          </article>
+          <article class="product">
+            <div class="product-shot">
+              <span class="product-no">04</span>
+              <img src="images/dish-detergent-front.jpg" width="720" height="900" loading="lazy" decoding="async"
+                   alt="워시엘 주방세제 1.85L 파우치 앞면">
+              <span class="product-zoom" aria-hidden="true">＋ 상세 보기</span>
+            </div>
+            <div class="product-body">
+              <p class="product-tag">Dish</p>
+              <h3>워시엘 주방세제</h3>
+              <p class="product-desc">프리미엄 1종 주방세제. 식기·야채·과일 세척용 1.85L.</p>
+              <ul class="chips" aria-label="주요 특징">
+                <li>블루베리 &amp; 사과향</li>
+                <li>흐르는 물 5초 헹굼</li>
+                <li>식물성 세정 성분</li>
+              </ul>
+              <p class="product-more" aria-hidden="true">앞면·뒷면 상세 정보
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+              </p>
+            </div>
+            <button class="product-open" type="button" data-product="dish" aria-label="워시엘 주방세제 상세 정보 보기"></button>
+          </article>
+        </div>
+
+        <div class="carousel-nav">
+          <p class="carousel-count" aria-hidden="true"><b data-count>01</b><i>/ 04</i></p>
+          <div class="carousel-dots" role="group" aria-label="제품 선택">
+            <button class="carousel-dot is-active" type="button" aria-label="1번째 제품 보기" aria-current="true">1</button>
+            <button class="carousel-dot" type="button" aria-label="2번째 제품 보기">2</button>
+            <button class="carousel-dot" type="button" aria-label="3번째 제품 보기">3</button>
+            <button class="carousel-dot" type="button" aria-label="4번째 제품 보기">4</button>
+          </div>
+          <div class="carousel-arrows">
+            <button class="carousel-arrow" type="button" data-dir="-1" aria-label="이전 제품 보기">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
+            </button>
+            <button class="carousel-arrow" type="button" data-dir="1" aria-label="다음 제품 보기">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="product-foot">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5v13M1.5 8h13"/></svg>
+        제품을 누르면 앞면·뒷면 사진과 라벨 기준 상세 스펙을 볼 수 있습니다. 용량 · 향 · 패키지는 상담을 통해 브랜드에 맞게 구성할 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= OEM ================= -->
+  <section class="sec" id="oem">
+    <div class="wrap oem-grid">
+      <div>
+        <p class="eyebrow rise"><span class="bar"></span>04 — OEM · ODM</p>
+        <h2 class="h2 rise">브랜드의 제품을,<br>함께 만듭니다</h2>
+        <p class="lead rise">
+          제품의 기획과 제형, 용량, 향, 패키지까지.
+          브랜드가 원하는 결과에 맞춰 생산을 함께 설계합니다.
+        </p>
+
+        <div class="scope rise">
+          <p class="mini-label">맞춤 범위</p>
+          <ul class="scope-list">
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-7.5"/></svg>제형 설계</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-7.5"/></svg>용량 · 규격</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-7.5"/></svg>향 · 색상</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-7.5"/></svg>패키지 · 라벨</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-7.5"/></svg>생산 수량</li>
+            <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7-7.5"/></svg>납품 일정</li>
+          </ul>
+        </div>
+
+        <p class="note rise">제품 사양과 수량에 따라 조건과 일정이 달라집니다. 자세한 내용은 문의로 안내드립니다.</p>
+      </div>
+
+      <div class="process rise">
+        <p class="mini-label">진행 순서</p>
+        <ol class="steps">
+          <li>
+            <span class="dot">01</span>
+            <div><h3>상담</h3><p>제품과 수량, 원하는 일정을 듣습니다.</p></div>
+          </li>
+          <li>
+            <span class="dot">02</span>
+            <div><h3>제안</h3><p>사양과 견적을 정리해 제안합니다.</p></div>
+          </li>
+          <li>
+            <span class="dot">03</span>
+            <div><h3>샘플</h3><p>샘플로 확인하고 사양을 조정합니다.</p></div>
+          </li>
+          <li>
+            <span class="dot">04</span>
+            <div><h3>생산</h3><p>확정된 사양으로 생산합니다.</p></div>
+          </li>
+          <li>
+            <span class="dot">05</span>
+            <div><h3>납품</h3><p>정한 일정에 맞춰 납품합니다.</p></div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCATION ================= -->
+  <section class="sec" id="location">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rise"><span class="bar"></span>05 — 오시는 길</p>
+        <h2 class="h2 rise">경기 화성, 야목동길에서</h2>
+        <p class="lead rise">워시엘은 경기도 화성시 효행구 매송면에 있습니다. 방문 상담을 원하시면 미리 연락 주세요.</p>
+      </div>
+
+      <div class="loc-grid">
+        <div class="loc-info">
+          <div class="addr-card rise">
+            <p class="mini-label">주소</p>
+            <p class="addr" id="addr-text">경기도 화성시 효행구 매송면 야목동길26번길 11</p>
+            <p class="addr-sub">11, Yamokdong-gil 26beon-gil, Maesong-myeon, Hyohaeng-gu, Hwaseong-si, Gyeonggi-do</p>
+            <div class="addr-actions">
+              <button class="btn ghost sm" type="button" id="copy-addr">주소 복사</button>
+              <a class="btn sm" href="https://www.google.com/maps/search/?api=1&amp;query=37.266077,126.883485" target="_blank" rel="noopener">
+                지도에서 열기
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 3h4v4M13 3L7.5 8.5"/></svg>
+              </a>
+            </div>
+          </div>
+          <ul class="loc-facts rise">
+            <li><span>전화</span><a href="tel:1833-9389">1833-9389</a></li>
+            <li><span>방문</span>사전 연락 후 방문해 주세요</li>
+          </ul>
+        </div>
+
+        <div class="map-frame rise">
+          <iframe src="https://maps.google.com/maps?q=37.266077,126.883485&amp;z=16&amp;hl=ko&amp;output=embed" title="워시엘 위치 지도" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="sec" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <p class="eyebrow rise"><span class="bar"></span>06 — 문의 접수</p>
+        <h2 class="h2 rise">OEM · ODM 문의</h2>
+        <p class="lead rise">전화, 이메일, 카카오톡 또는 아래 양식으로 문의해 주세요. 제품 사양과 수량을 함께 알려주시면 상담이 빠릅니다.</p>
+
+        <a class="tel-big rise" href="tel:1833-9389"><span>TEL</span>1833-9389</a>
+        <a class="contact-mail rise" href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98"><span>EMAIL</span>gkwlsdkdl@naver.com</a>
+        <p class="contact-copy-row rise"><button class="btn ghost sm" type="button" id="copy-email">메일 주소 복사</button></p>
+
+        <a class="kakao-cta rise" href="https://pf.kakao.com/_njZxmX" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.3l-1 3.3c-.1.3.2.5.4.4l3.8-2.4c.6.1 1.2.1 1.9.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.4 12 3.4z"/></svg>
+          카카오톡 채널 상담
+        </a>
+        <p class="kakao-note rise">카카오톡 채널 <b>워시엘</b>에서 1:1로 바로 문의하실 수 있습니다.</p>
+
+        <ul class="contact-points rise">
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 2.5h2.4l1.2 3-1.6 1.1a8.4 8.4 0 0 0 4.2 4.2l1.1-1.6 3 1.2v2.4c0 .6-.5 1.1-1.1 1.1A11.8 11.8 0 0 1 2.1 3.6c0-.6.5-1.1 1.1-1.1z"/></svg>
+            전화 상담 · 1833-9389
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11v8h-11z"/><path d="M2.5 5l5.5 4 5.5-4"/></svg>
+            이메일 · <a href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98">gkwlsdkdl@naver.com</a>
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14.5s5-4.4 5-8a5 5 0 0 0-10 0c0 3.6 5 8 5 8z"/><circle cx="8" cy="6.5" r="1.8"/></svg>
+            경기도 화성시 효행구 매송면 야목동길26번길 11
+          </li>
+          <li>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v3M8 11v2.5M2.5 8h3M11 8h2.5"/><circle cx="8" cy="8" r="2.6"/></svg>
+            문의 유형 · OEM / ODM / B2B 유통
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-card rise" id="form-card">
+        <form id="inquiry" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="company">회사명 <span class="req">필수</span></label>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="회사명을 입력해 주세요" required data-required>
+              <p class="err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="person">담당자명 <span class="req">필수</span></label>
+              <input id="person" name="person" type="text" autocomplete="name" placeholder="담당자 성함을 입력해 주세요" required data-required>
+              <p class="err" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="phone">연락처 <span class="req">필수</span></label>
+            <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required data-required data-phone>
+            <p class="err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="message">문의내용 <span class="req">필수</span></label>
+            <textarea id="message" name="message" rows="4" placeholder="제품 종류, 용량, 수량, 원하는 일정 등을 적어 주세요" required data-required></textarea>
+            <p class="err" aria-live="polite"></p>
+          </div>
+          <button class="btn full" type="submit" id="submit-btn">
+            <span id="submit-label">문의 접수하기</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+          </button>
+          <p class="form-note">작성하신 내용은 대표 메일(<strong>gkwlsdkdl@naver.com</strong>)로 접수됩니다.</p>
+        </form>
+
+        <div class="success" id="success" hidden aria-live="polite">
+          <span class="check">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5 10-11"/></svg>
+          </span>
+          <h3 id="result-title">문의가 접수되었습니다</h3>
+          <p id="result-text">담당자가 내용을 확인한 뒤 순차적으로 연락드리겠습니다.</p>
+          <dl class="summary">
+            <div><dt>회사명</dt><dd id="s-company"></dd></div>
+            <div><dt>담당자명</dt><dd id="s-person"></dd></div>
+            <div><dt>연락처</dt><dd id="s-phone"></dd></div>
+            <div><dt>문의내용</dt><dd id="s-message" class="clamp"></dd></div>
+          </dl>
+          <a class="btn full" id="mailto-inquiry" href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98" hidden>
+            메일로 문의 보내기
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11v8h-11z"/><path d="M2.5 5l5.5 4 5.5-4"/></svg>
+          </a>
+          <p class="form-note" id="mailto-note" hidden>버튼을 누르면 메일 앱이 열립니다. 보내기 전에 위 내용을 확인해 주세요.</p>
+          <button class="btn ghost sm" type="button" id="copy-email-2" hidden>메일 주소 복사</button>
+          <button class="btn ghost sm" type="button" id="rewrite">다시 작성</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="#top" aria-label="워시엘 홈으로">
+          <svg class="brand-dot" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9.5" cy="14" r="6.2"/>
+            <circle cx="18" cy="7.5" r="3.2"/>
+          </svg>
+          <span class="brand-name">wash:L</span>
+          <span class="brand-sub">워시엘</span>
+        </a>
+        <p class="footer-desc">세제류 · 화장품 제조 및 유통<br>OEM · ODM</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-label">Contact</p>
+          <p><a class="footer-tel" href="tel:1833-9389">1833-9389</a></p>
+          <p><a class="footer-mail" href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98">gkwlsdkdl@naver.com</a></p>
+          <p><a class="footer-kakao" href="https://pf.kakao.com/_njZxmX" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.3l-1 3.3c-.1.3.2.5.4.4l3.8-2.4c.6.1 1.2.1 1.9.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.4 12 3.4z"/></svg>카카오톡 채널 상담
+          </a></p>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-label">Company</p>
+          <p class="footer-legal"><b>주식회사 더블유앤에이치리빙</b> (W&amp;H LIVING CO.,Ltd.)</p>
+          <p class="footer-legal">대표 김혁진 · 송원석</p>
+          <p class="footer-legal">사업자등록번호 501-88-03565</p>
+          <p class="footer-legal">업태·종목 제조업 · 치약, 비누 및 기타 세제 제조업</p>
+          <p class="footer-legal">경기도 화성시 효행구 매송면 야목동길26번길 11</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 주식회사 더블유앤에이치리빙 · wash:L. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn ghost" href="tel:1833-9389">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 2.5h2.4l1.2 3-1.6 1.1a8.4 8.4 0 0 0 4.2 4.2l1.1-1.6 3 1.2v2.4c0 .6-.5 1.1-1.1 1.1A11.8 11.8 0 0 1 2.1 3.6c0-.6.5-1.1 1.1-1.1z"/></svg>
+    전화하기
+  </a>
+  <a class="btn kakao-btn" href="https://pf.kakao.com/_njZxmX" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.3l-1 3.3c-.1.3.2.5.4.4l3.8-2.4c.6.1 1.2.1 1.9.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.4 12 3.4z"/></svg>
+    카톡 상담
+  </a>
+  <a class="btn" href="#contact">문의 접수</a>
+</div>
+
+<div class="modal" id="product-modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <div class="modal-topbar">
+      <button class="modal-close" type="button" data-close aria-label="상세 정보 닫기">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+      </button>
+    </div>
+    <div class="modal-head">
+      <p class="product-tag" id="modal-tag"></p>
+      <h3 id="modal-title"></h3>
+      <p class="product-desc" id="modal-desc"></p>
+    </div>
+    <div class="modal-shots">
+      <figure>
+        <div class="frame"><img id="modal-front" src="images/liquid-detergent-front.jpg" width="720" height="900" loading="lazy" alt=""></div>
+        <figcaption>앞면</figcaption>
+      </figure>
+      <figure>
+        <div class="frame"><img id="modal-back" src="images/liquid-detergent-back.jpg" width="720" height="900" loading="lazy" alt=""></div>
+        <figcaption>뒷면 · 상세정보</figcaption>
+      </figure>
+    </div>
+    <dl class="modal-spec" id="modal-spec"></dl>
+    <div class="modal-foot">
+      <p class="note">표기된 사양은 제품 라벨 기준입니다. 용량 · 향 · 패키지는 상담을 통해 브랜드에 맞게 구성할 수 있습니다.</p>
+      <a class="btn full" href="#contact" id="modal-cta">
+        이 제품 OEM·ODM 문의
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  /* ---- sticky header ---- */
+  var header = document.getElementById('site-header');
+  function onScroll() {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 6);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---- reveal on scroll ---- */
+  var rises = [].slice.call(document.querySelectorAll('.rise'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    rises.forEach(function (el) { io.observe(el); });
+    // safety net: anything still hidden after 2.5s shows up
+    window.setTimeout(function () {
+      rises.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('in');
+      });
+    }, 2500);
+  } else {
+    rises.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---- toast ---- */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 2800);
+  }
+
+  /* ---- copy address ---- */
+  var ADDRESS = '경기도 화성시 효행구 매송면 야목동길26번길 11';
+  function copyText(text) {
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.fontSize = '16px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+    } catch (e) {
+      ok = false;
+    }
+    return Promise.resolve(!!ok);
+  }
+  var copyBtn = document.getElementById('copy-addr');
+  function selectAddress() {
+    var el = document.getElementById('addr-text');
+    if (!el || !window.getSelection) return false;
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(el);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      copyText(ADDRESS).then(function (ok) {
+        if (ok) {
+          toast('주소가 복사되었습니다');
+          return;
+        }
+        selectAddress();
+        toast('주소를 길게 눌러 복사해 주세요');
+      });
+    });
+  }
+
+  var copyEmailBtn = document.getElementById('copy-email');
+  if (copyEmailBtn) {
+    copyEmailBtn.addEventListener('click', function () {
+      copyText('gkwlsdkdl@naver.com').then(function (ok) {
+        toast(ok ? '메일 주소가 복사되었습니다' : '메일 주소를 길게 눌러 복사해 주세요');
+      });
+    });
+  }
+
+  /* ---- product carousel (가로 슬라이드) ---- */
+  var carousel = document.querySelector('[data-carousel]');
+  if (carousel) (function () {
+    var track = carousel.querySelector('[data-track]');
+    if (!track) return;
+    var slides = [].slice.call(track.querySelectorAll('.product'));
+    var dots = [].slice.call(carousel.querySelectorAll('.carousel-dot'));
+    var countEl = carousel.querySelector('[data-count]');
+    var btnPrev = carousel.querySelector('[data-dir="-1"]');
+    var btnNext = carousel.querySelector('[data-dir="1"]');
+    if (!slides.length) return;
+    var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var active = 0;
+    var suppressUntil = 0;
+    var moved = false;
+
+    function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+    function maxScroll() { return Math.max(0, track.scrollWidth - track.clientWidth); }
+    function leftOf(el) {
+      return el.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+    }
+    function targetFor(i) {
+      var el = slides[i];
+      var w = el.getBoundingClientRect().width;
+      var align = (window.getComputedStyle(el).scrollSnapAlign || 'start').split(' ')[0];
+      var target = leftOf(el);
+      if (align === 'center') target -= (track.clientWidth - w) / 2;
+      return Math.round(clamp(target, 0, maxScroll()));
+    }
+    function indexAt() {
+      var sl = track.scrollLeft;
+      var best = 0, bestD = Infinity;
+      slides.forEach(function (el, i) {
+        var d = Math.abs(targetFor(i) - sl);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      return best;
+    }
+    function paint() {
+      if (countEl) countEl.textContent = ('0' + (active + 1)).slice(-2);
+      dots.forEach(function (d, i) {
+        if (i === active) { d.classList.add('is-active'); d.setAttribute('aria-current', 'true'); }
+        else { d.classList.remove('is-active'); d.removeAttribute('aria-current'); }
+      });
+      if (btnPrev) btnPrev.disabled = track.scrollLeft <= 1;
+      if (btnNext) btnNext.disabled = track.scrollLeft >= maxScroll() - 1;
+    }
+    function goTo(i, instant) {
+      i = clamp(i, 0, slides.length - 1);
+      active = i;
+      var left = targetFor(i);
+      var behavior = (instant || reduceMotion) ? 'auto' : 'smooth';
+      try { track.scrollTo({ left: left, behavior: behavior }); }
+      catch (e) { track.scrollLeft = left; }
+      paint();
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () { goTo(i); });
+    });
+    if (btnPrev) btnPrev.addEventListener('click', function () { goTo(indexAt() - 1); });
+    if (btnNext) btnNext.addEventListener('click', function () { goTo(indexAt() + 1); });
+
+    var raf = 0;
+    track.addEventListener('scroll', function () {
+      if (raf) return;
+      raf = window.requestAnimationFrame(function () {
+        raf = 0;
+        active = indexAt();
+        paint();
+      });
+    }, { passive: true });
+
+    track.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        goTo(indexAt() + (ev.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+
+    /* swipe / drag — 클릭(상세 열기)과 충돌하지 않도록 */
+    var dragging = false, pid = null, startX = 0, startLeft = 0, isMouse = false;
+    function dragStart(ev) {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      dragging = true;
+      isMouse = ev.pointerType === 'mouse';
+      pid = ev.pointerId;
+      startX = ev.clientX;
+      startLeft = track.scrollLeft;
+      moved = false;
+      if (isMouse) track.classList.add('is-dragging');
+    }
+    function dragMove(ev) {
+      if (!dragging || ev.pointerId !== pid) return;
+      var dx = ev.clientX - startX;
+      if (!moved && Math.abs(dx) > 7) moved = true;
+      if (isMouse && moved) {
+        track.scrollLeft = startLeft - dx;
+        if (ev.cancelable) ev.preventDefault();
+      }
+    }
+    function dragEnd(ev) {
+      if (!dragging || (ev && ev.pointerId !== pid)) return;
+      dragging = false;
+      pid = null;
+      if (isMouse) {
+        track.classList.remove('is-dragging');
+        if (moved) goTo(indexAt());
+      }
+      if (moved) suppressUntil = Date.now() + 320;
+      window.setTimeout(function () { moved = false; }, 380);
+    }
+    track.addEventListener('pointerdown', dragStart);
+    track.addEventListener('pointermove', dragMove);
+    window.addEventListener('pointerup', dragEnd);
+    window.addEventListener('pointercancel', dragEnd);
+    track.addEventListener('click', function (ev) {
+      if (Date.now() < suppressUntil || moved) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      }
+    }, true);
+
+    window.addEventListener('resize', function () {
+      window.requestAnimationFrame(function () { active = indexAt(); paint(); });
+    });
+    window.addEventListener('load', function () { active = indexAt(); paint(); });
+    active = indexAt();
+    paint();
+  })();
+
+  /* ---- product detail modal ---- */
+  var PRODUCTS = {
+    liquid: {
+      tag: 'Liquid',
+      name: '워시엘 액체세탁세제',
+      desc: '초고농축 액체세탁세제 1.85L. 드럼·일반 겸용, 모든 세탁기 사용 가능.',
+      front: 'images/liquid-detergent-front.jpg',
+      back: 'images/liquid-detergent-back.jpg',
+      altFront: '워시엘 액체세탁세제 앞면 패키지',
+      altBack: '워시엘 액체세탁세제 뒷면 — 상세정보와 안전확인 신고번호',
+      specs: [
+        ['제품', '초고농축 세탁세제'],
+        ['용량', '1.85L (드럼·일반 겸용)'],
+        ['세정 성분', '100% 식물성 계면활성제 · 미국 FDA 인증 원료 Glucopon 함유'],
+        ['피부 자극', '피부자극지수(P.I.I) 0.0'],
+        ['유해 성분', '13종 유해성분 무첨가'],
+        ['향', '포근한 코튼향'],
+        ['신고번호', '안전확인대상생활화학제품 제 CB25-03-0010 호'],
+        ['판매원', '(주)더블유앤에이치리빙']
+      ]
+    },
+    capsule: {
+      tag: 'Capsule',
+      name: '워시엘 캡슐세제',
+      desc: '한 알로 끝내는 초고농축 캡슐세제 360g. 12g × 30개입, 드럼·일반 겸용.',
+      front: 'images/capsule-detergent-front.jpg',
+      back: 'images/capsule-detergent-back.jpg',
+      altFront: '워시엘 캡슐세제 앞면 패키지',
+      altBack: '워시엘 캡슐세제 뒷면 — 상세정보와 안전확인 신고번호',
+      specs: [
+        ['제품', '초고농축 캡슐세제'],
+        ['용량', '360g (12g × 30개입, 드럼·일반 겸용)'],
+        ['안전', '어린이보호포장 적용'],
+        ['피부 자극', '피부자극지수(P.I.I) 0.0'],
+        ['유해 성분', '13가지 유해성분 무첨가'],
+        ['향', '포근한 코튼향'],
+        ['신고번호', '안전확인대상생활화학제품 제 HA24-03-0018 호'],
+        ['판매원', '(주)더블유앤에이치리빙']
+      ]
+    },
+    softener: {
+      tag: 'Softener',
+      name: '워시엘 섬유유연제',
+      desc: '세탁 마지막 단계에 더하는 초고농축 섬유유연제 1.85L. 드럼·일반 겸용.',
+      front: 'images/fabric-softener-front.jpg',
+      back: 'images/fabric-softener-back.jpg',
+      altFront: '워시엘 섬유유연제 앞면 패키지',
+      altBack: '워시엘 섬유유연제 뒷면 — 상세정보와 안전확인 신고번호',
+      specs: [
+        ['제품', '초고농축 섬유유연제'],
+        ['용량', '1.85L (드럼·일반 겸용)'],
+        ['유연 성분', '식물 유래 유연 성분'],
+        ['오일', '에센셜·티트리 오일 함유'],
+        ['피부 자극', '민감 피부 저자극 케어'],
+        ['유해 성분', '13가지 유해성분 무첨가'],
+        ['신고번호', '안전확인대상생활화학제품 제 CB22-05-0094 호'],
+        ['판매원', '(주)더블유앤에이치리빙']
+      ]
+    },
+    dish: {
+      tag: 'Dish',
+      name: '워시엘 주방세제',
+      desc: '프리미엄 1종 주방세제 1.85L. 식기·야채·과일 세척용.',
+      front: 'images/dish-detergent-front.jpg',
+      back: 'images/dish-detergent-back.jpg',
+      altFront: '워시엘 주방세제 앞면 패키지',
+      altBack: '워시엘 주방세제 뒷면 — 상세정보와 품질표시',
+      specs: [
+        ['제품', '프리미엄 1종 주방세제 (식기·야채·과일 세척용)'],
+        ['용량', '1.85L'],
+        ['세정 성분', '식물성 세정 성분 + 베이킹소다 + 에코서트 인증 Glucopon'],
+        ['향', '상큼한 블루베리 & 사과향'],
+        ['헹굼', '흐르는 물 5초 헹굼'],
+        ['신고번호', '공주시 신고제 2008-9458001'],
+        ['판매원', '(주)더블유앤에이치리빙']
+      ]
+    }
+  };
+
+  var modal = document.getElementById('product-modal');
+  var modalPanel = modal ? modal.querySelector('.modal-panel') : null;
+  var lastFocus = null;
+
+  function buildSpecs(rows) {
+    var frag = document.createDocumentFragment();
+    rows.forEach(function (row) {
+      var line = document.createElement('div');
+      var dt = document.createElement('dt');
+      var dd = document.createElement('dd');
+      dt.textContent = row[0];
+      dd.textContent = row[1];
+      line.appendChild(dt);
+      line.appendChild(dd);
+      frag.appendChild(line);
+    });
+    return frag;
+  }
+
+  function openProduct(id, trigger) {
+    var item = PRODUCTS[id];
+    if (!modal || !item) return;
+    lastFocus = trigger || document.activeElement;
+    document.getElementById('modal-tag').textContent = item.tag;
+    document.getElementById('modal-title').textContent = item.name;
+    document.getElementById('modal-desc').textContent = item.desc;
+    var front = document.getElementById('modal-front');
+    var back = document.getElementById('modal-back');
+    front.src = item.front;
+    front.alt = item.altFront;
+    back.src = item.back;
+    back.alt = item.altBack;
+    var specBox = document.getElementById('modal-spec');
+    while (specBox.firstChild) specBox.removeChild(specBox.firstChild);
+    specBox.appendChild(buildSpecs(item.specs));
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    if (modalPanel) {
+      modalPanel.scrollTop = 0;
+      modalPanel.focus({ preventScroll: true });
+    }
+  }
+
+  function closeProduct() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      lastFocus.focus({ preventScroll: true });
+    }
+  }
+
+  if (modal) {
+    document.addEventListener('click', function (ev) {
+      var el = ev.target;
+      if (!el || !el.closest) return;
+      var opener = el.closest('[data-product]');
+      if (opener) {
+        ev.preventDefault();
+        openProduct(opener.getAttribute('data-product'), opener);
+        return;
+      }
+      if (el.closest('[data-close]')) {
+        ev.preventDefault();
+        closeProduct();
+      }
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (modal.hidden) return;
+      if (ev.key === 'Escape' || ev.key === 'Esc') {
+        ev.preventDefault();
+        closeProduct();
+        return;
+      }
+      if (ev.key === 'Tab' && modalPanel) {
+        var nodes = modalPanel.querySelectorAll('a[href], button:not([disabled])');
+        if (!nodes.length) return;
+        var first = nodes[0];
+        var last = nodes[nodes.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && document.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    var modalCta = document.getElementById('modal-cta');
+    if (modalCta) {
+      modalCta.addEventListener('click', function () {
+        closeProduct();
+      });
+    }
+  }
+
+  /* ---- inquiry form (mock, no backend yet) ---- */
+  var form = document.getElementById('inquiry');
+  var success = document.getElementById('success');
+  var card = document.getElementById('form-card');
+  if (!form || !success) return;
+
+  var fields = [].slice.call(form.querySelectorAll('[data-required]'));
+
+  function fieldOf(input) { return input.closest('.field'); }
+
+  function messageFor(input) {
+    var value = input.value.trim();
+    if (!value) return '필수 입력 항목입니다.';
+    if (input.hasAttribute('data-phone')) {
+      var digits = value.replace(/[^0-9]/g, '');
+      if (!/^[0-9+\-()\s]{8,20}$/.test(value) || digits.length < 8) {
+        return '연락처를 다시 확인해 주세요.';
+      }
+    }
+    if (input.name === 'message' && value.length < 4) {
+      return '문의 내용을 조금 더 적어 주세요.';
+    }
+    return '';
+  }
+
+  function validate() {
+    var firstBad = null;
+    fields.forEach(function (input) {
+      var box = fieldOf(input);
+      var err = box ? box.querySelector('.err') : null;
+      var msg = messageFor(input);
+      if (msg) {
+        if (box) box.classList.add('bad');
+        if (err) err.textContent = msg;
+        input.setAttribute('aria-invalid', 'true');
+        if (!firstBad) firstBad = input;
+      } else {
+        if (box) box.classList.remove('bad');
+        if (err) err.textContent = '';
+        input.removeAttribute('aria-invalid');
+      }
+    });
+    return firstBad;
+  }
+
+  fields.forEach(function (input) {
+    input.addEventListener('input', function () {
+      var box = fieldOf(input);
+      if (box && box.classList.contains('bad') && !messageFor(input)) {
+        box.classList.remove('bad');
+        var err = box.querySelector('.err');
+        if (err) err.textContent = '';
+        input.removeAttribute('aria-invalid');
+      }
+    });
+  });
+
+  function setText(id, value) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  /* ---- inquiry submit (formsubmit.co → 대표 메일) ---- */
+  var ENDPOINT = 'https://formsubmit.co/ajax/gkwlsdkdl@naver.com';
+  var MAIL = 'gkwlsdkdl@naver.com';
+  var submitBtn = document.getElementById('submit-btn');
+  var submitLabel = document.getElementById('submit-label');
+  var sending = false;
+
+  function mailtoUrl(company, person, phone, message) {
+    var subject = '[워시엘 홈페이지] ' + company + ' OEM·ODM 문의';
+    var body = '회사명: ' + company +
+      '\n담당자명: ' + person +
+      '\n연락처: ' + phone +
+      '\n\n문의내용:\n' + message;
+    return 'mailto:' + MAIL +
+      '?subject=' + encodeURIComponent(subject) +
+      '&body=' + encodeURIComponent(body);
+  }
+
+  function setSending(on) {
+    sending = on;
+    if (submitBtn) submitBtn.disabled = on;
+    if (submitLabel) submitLabel.textContent = on ? '보내는 중…' : '문의 접수하기';
+  }
+
+  function resultExtras() {
+    return [
+      document.getElementById('mailto-inquiry'),
+      document.getElementById('mailto-note'),
+      document.getElementById('copy-email-2')
+    ];
+  }
+
+  function showResult(ok) {
+    if (ok) {
+      success.classList.remove('failed');
+      setText('result-title', '문의가 접수되었습니다');
+      setText('result-text', '담당자가 내용을 확인한 뒤 순차적으로 연락드리겠습니다.');
+      resultExtras().forEach(function (el) { if (el) el.hidden = true; });
+      toast('문의가 접수되었습니다');
+    } else {
+      success.classList.add('failed');
+      setText('result-title', '문의를 자동으로 보내지 못했습니다');
+      setText('result-text', '아래 버튼으로 메일 앱에서 보내거나, 메일 주소를 복사해 직접 보내 주세요.');
+      resultExtras().forEach(function (el) { if (el) el.hidden = false; });
+      toast('메일로 보내 주세요');
+    }
+    form.hidden = true;
+    success.hidden = false;
+    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var firstBad = validate();
+    if (firstBad) {
+      firstBad.focus({ preventScroll: false });
+      toast('필수 항목을 확인해 주세요');
+      return;
+    }
+
+    var company = form.company.value.trim();
+    var person = form.person.value.trim();
+    var phone = form.phone.value.trim();
+    var message = form.message.value.trim();
+
+    setText('s-company', company);
+    setText('s-person', person);
+    setText('s-phone', phone);
+    setText('s-message', message);
+
+    var mailLink = document.getElementById('mailto-inquiry');
+    if (mailLink) {
+      mailLink.href = mailtoUrl(company, person, phone, message);
+      mailLink.setAttribute('aria-label', '작성한 문의를 메일로 보내기');
+    }
+
+    setSending(true);
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 15000) : null;
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        company: company,
+        person: person,
+        phone: phone,
+        message: message,
+        _subject: '[워시엘 홈페이지] ' + company + ' / ' + person + ' OEM·ODM 문의',
+        _template: 'table',
+        _captcha: 'false'
+      }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = null;
+        try { data = JSON.parse(text); } catch (e) { data = null; }
+        if (!res.ok) throw new Error('http ' + res.status);
+        if (data && (data.success === false || data.success === 'false')) {
+          throw new Error('rejected');
+        }
+        return true;
+      });
+    }).then(function () {
+      if (timer) window.clearTimeout(timer);
+      setSending(false);
+      showResult(true);
+    }).catch(function () {
+      if (timer) window.clearTimeout(timer);
+      setSending(false);
+      showResult(false);
+    });
+  });
+
+  var rewrite = document.getElementById('rewrite');
+  if (rewrite) {
+    rewrite.addEventListener('click', function () {
+      success.hidden = true;
+      success.classList.remove('failed');
+      form.hidden = false;
+      form.reset();
+      fields.forEach(function (input) {
+        var box = fieldOf(input);
+        if (box) box.classList.remove('bad');
+        var err = box ? box.querySelector('.err') : null;
+        if (err) err.textContent = '';
+        input.removeAttribute('aria-invalid');
+      });
+      var first = document.getElementById('company');
+      if (first) first.focus({ preventScroll: true });
+    });
+  }
+
+  var copyEmail2 = document.getElementById('copy-email-2');
+  if (copyEmail2) {
+    copyEmail2.addEventListener('click', function () {
+      copyText(MAIL).then(function (ok) {
+        toast(ok ? '메일 주소가 복사되었습니다' : '메일 주소를 길게 눌러 복사해 주세요');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>

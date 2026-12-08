@@ -536,13 +536,14 @@
   .product-track:focus-visible{outline:2px solid var(--accent);outline-offset:8px;border-radius:10px}
   .product-track.is-dragging{cursor:grabbing;user-select:none;scroll-snap-type:none}
   .product-track.is-dragging .product-open{cursor:grabbing}
-  .product-track::after{content:"";flex:0 0 calc(100% - var(--cw) - 16px)}
   .product-track > .product{
     flex:0 0 var(--cw);
     scroll-snap-align:start;
   }
   @media (min-width:640px){
     .product-track{--cw:min(calc((100% - 32px) / 2.35), 420px)}
+    /* 데스크톱은 카드 중심 정렬 — 마지막 카드에서도 오른쪽에 빈자리가 남지 않는다 */
+    .product-track > .product{scroll-snap-align:center}
   }
   .product-track .product-body{display:flex;flex-direction:column;flex:1}
   .product-track .product-more{margin-top:auto;padding-top:15px}
@@ -1134,6 +1135,158 @@
     .hero-figure img{background:#0E2A38}
   }
 
+  /* ===============================================================
+     2026-12 마감 다듬기 — 타이포 리듬 · 섹션 경계 · 라이프스타일 · 컨트롤
+     =============================================================== */
+
+  /* ---------- type rhythm ---------- */
+  .h2,.addr{text-wrap:balance}
+  .sec-head .lead{max-width:54ch}
+  .sec-head .eyebrow{margin-bottom:18px}
+  .quote{text-wrap:pretty}
+
+  /* ---------- section edges ---------- */
+  #daily{background:var(--paper)}
+  #oem{background:linear-gradient(180deg,#E9FBF5 0%,#DDF5EC 100%)}
+  #location{background:linear-gradient(180deg,#FFFFFF 0%,#F8FCFE 58%,#EFF8FC 100%)}
+  @media (prefers-color-scheme: dark){
+    #daily{background:var(--paper)}
+    #oem{background:linear-gradient(180deg,#072622 0%,#062020 100%)}
+    #location{background:linear-gradient(180deg,#0B2434 0%,var(--paper) 100%)}
+  }
+
+  /* ---------- hero fine polish ---------- */
+  .hero{padding-top:12px}
+  .hero-meta{gap:14px 30px}
+  .hero-meta li span{letter-spacing:.17em}
+  .hero-meta li:first-child span{color:var(--accent)}
+
+  /* ---------- daily / lifestyle ---------- */
+  .daily-grid{
+    list-style:none;
+    margin:clamp(24px,3.4vw,38px) 0 0;
+    padding:0;
+    display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  }
+  .daily-card{display:flex;flex-direction:column;min-width:0}
+  .daily-card:first-child{grid-column:1 / -1}
+  .daily-shot{
+    position:relative;margin:0;overflow:hidden;
+    border:1px solid var(--line);border-radius:20px;
+    background:var(--paper-2);
+    box-shadow:0 26px 46px -36px rgba(9,44,66,.5);
+  }
+  .daily-shot img{
+    display:block;width:100%;height:100%;
+    aspect-ratio:4 / 5;object-fit:cover;
+    transition:transform .9s cubic-bezier(.2,.7,.2,1);
+  }
+  .daily-card:hover .daily-shot img{transform:scale(1.022)}
+  .daily-cap{
+    display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+    margin:12px 2px 0;
+  }
+  .daily-cap b{
+    font-size:9.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .daily-cap span{font-size:12.5px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em}
+  @media (min-width:700px){
+    .daily-grid{grid-template-columns:repeat(3,1fr);gap:16px}
+    .daily-card:first-child{grid-column:auto}
+    .daily-cap span{font-size:13.5px}
+  }
+  @media (prefers-color-scheme: dark){
+    .daily-shot{box-shadow:0 26px 46px -34px rgba(0,0,0,.9)}
+  }
+
+  /* ---------- carousel controls ---------- */
+  .carousel-nav{
+    display:flex;align-items:center;gap:14px;
+    margin-top:22px;
+    padding-top:16px;
+    border-top:1px solid var(--line-soft);
+  }
+  .carousel-count{
+    margin:0;flex:none;
+    display:inline-flex;align-items:baseline;gap:6px;
+    font-size:11px;font-weight:600;letter-spacing:.14em;
+    font-variant-numeric:tabular-nums;
+    color:var(--ink-3);
+  }
+  .carousel-count b{font-weight:800;color:var(--ink);letter-spacing:.06em}
+  .carousel-count i{font-style:normal;opacity:.7}
+  .carousel-arrows{display:flex;align-items:center;gap:8px;flex:none}
+  .carousel-dots{display:flex;align-items:center;gap:2px;margin-inline:auto}
+  .carousel-dot{
+    width:34px;height:28px;padding:0;
+    display:grid;place-items:center;
+    border:0;border-radius:999px;
+    background:transparent;
+    font:inherit;font-size:0;line-height:0;color:transparent;
+    cursor:pointer;
+  }
+  .carousel-dot::before{
+    content:"";display:block;
+    width:18px;height:3px;border-radius:999px;
+    background:var(--line-strong);opacity:.5;
+    transition:width .35s cubic-bezier(.2,.7,.2,1),background .3s,opacity .3s;
+  }
+  .carousel-dot:hover::before{opacity:.85}
+  .carousel-dot.is-active::before{
+    width:32px;opacity:1;
+    background:linear-gradient(90deg,var(--accent-bright),var(--mint-bright));
+  }
+  .carousel-arrow{
+    border-color:var(--line);
+    background:var(--card);
+    box-shadow:0 10px 22px -18px rgba(9,44,66,.6);
+  }
+  .carousel-arrow:disabled{box-shadow:none}
+  @media (max-width:479px){
+    .carousel-count{display:none}
+    .carousel-dots{margin-inline:0}
+    .carousel-arrows{margin-left:auto}
+  }
+
+  /* ---------- contact form ---------- */
+  .field-row{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:16px}
+  .field-row .field{margin-bottom:0}
+  @media (min-width:560px){
+    .field-row{grid-template-columns:1fr 1fr}
+  }
+  .form-card{padding:22px}
+  @media (min-width:640px){.form-card{padding:30px 32px 32px}}
+
+  /* ---------- footer ---------- */
+  .site-footer{padding:46px 0 calc(96px + env(safe-area-inset-bottom))}
+  @media (min-width:880px){.site-footer{padding-block:56px 36px}}
+  .footer-top{display:grid;gap:32px}
+  .footer-logo{display:inline-flex;align-items:center;gap:9px;margin:0 0 14px;text-decoration:none}
+  .footer-logo .brand-name{font-size:16.5px;letter-spacing:.04em}
+  .footer-logo .brand-sub{display:inline;font-size:10.5px;letter-spacing:.16em;color:rgba(255,255,255,.68);border-left:1px solid rgba(255,255,255,.24);padding-left:10px;margin-left:1px}
+  .footer-desc{margin:0;font-size:12.5px;line-height:1.8;color:#B6D3E0}
+  .footer-cols{display:grid;gap:26px}
+  .footer-label{margin:0 0 12px;font-size:9.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.44)}
+  .footer-col p{margin:0 0 5px;font-size:12.5px;line-height:1.8;color:#A6C6D5}
+  .footer-col p:last-child{margin-bottom:0}
+  .footer-tel{font-size:20px;font-weight:800;letter-spacing:.01em;color:#FFFFFF;text-decoration:none;font-variant-numeric:tabular-nums}
+  .footer-tel:hover{color:#5EEAD4}
+  .footer-mail{font-size:13px;font-weight:600;color:#FFFFFF;text-decoration:none;overflow-wrap:anywhere}
+  .footer-mail:hover{color:#5EEAD4}
+  .footer-kakao{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:#FFFFFF;text-decoration:none}
+  .footer-kakao svg{width:14px;height:14px;flex:none;color:#FEE500}
+  .footer-kakao:hover{color:#5EEAD4}
+  .footer-legal b{font-weight:700;color:#FFFFFF}
+  .footer-bottom{margin-top:30px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+  .footer-copy{margin:0;font-size:11px;letter-spacing:.05em;color:#8FB4C6}
+  @media (min-width:640px){
+    .footer-cols{grid-template-columns:auto auto;gap:64px}
+  }
+  @media (min-width:880px){
+    .footer-top{grid-template-columns:1fr auto;align-items:start;gap:72px}
+  }
+
 </style>
 </head>
 <body id="top">
@@ -1258,11 +1411,46 @@
     </div>
   </section>
 
+  <!-- ================= DAILY ================= -->
+  <section class="sec" id="daily">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow rise"><span class="bar"></span>02 — 브랜드 라이프</p>
+        <h2 class="h2 rise">가족의 하루가 지나는 자리</h2>
+        <p class="lead rise">세탁실과 주방, 옷장. 워시엘이 놓이는 곳은 늘 가족의 일상입니다. 좋은 제품은 그 자리에서 조용히 제 몫을 합니다.</p>
+      </div>
+
+      <ul class="daily-grid">
+        <li class="daily-card rise">
+          <figure class="daily-shot">
+            <img src="images/lifestyle-laundry.jpg" width="1000" height="1250" loading="lazy" decoding="async"
+                 alt="햇살 드는 세탁실 선반 위에 놓인 워시엘 액체세탁세제와 가지런히 개어 둔 흰 수건">
+          </figure>
+          <figcaption class="daily-cap"><b>Laundry</b><span>햇살 드는 세탁실, 액체세탁세제</span></figcaption>
+        </li>
+        <li class="daily-card rise" style="--d:.08s">
+          <figure class="daily-shot">
+            <img src="images/lifestyle-kitchen.jpg" width="1000" height="1250" loading="lazy" decoding="async"
+                 alt="햇살이 드는 주방 대리석 조리대 위에 놓인 워시엘 주방세제와 사과, 유리컵">
+          </figure>
+          <figcaption class="daily-cap"><b>Kitchen</b><span>설거지 끝의 개운함, 주방세제</span></figcaption>
+        </li>
+        <li class="daily-card rise" style="--d:.16s">
+          <figure class="daily-shot">
+            <img src="images/lifestyle-linen.jpg" width="1000" height="1250" loading="lazy" decoding="async"
+                 alt="린넨 수건과 니트를 가지런히 쌓아 둔 옷장 선반 위의 워시엘 섬유유연제">
+          </figure>
+          <figcaption class="daily-cap"><b>Linen</b><span>옷장에 남는 결, 섬유유연제</span></figcaption>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ================= PRODUCTS ================= -->
   <section class="sec" id="products">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow rise"><span class="bar"></span>02 — 제품 라인업</p>
+        <p class="eyebrow rise"><span class="bar"></span>03 — 제품 라인업</p>
         <h2 class="h2 rise">생활에 닿는 네 가지</h2>
         <p class="lead rise">액체세탁세제, 캡슐세제, 섬유유연제, 주방세제. 워시엘 프리미엄 컬렉션의 네 가지입니다. 옆으로 넘겨 살펴보고, 제품을 누르면 앞면과 뒷면, 라벨 기준 상세 스펙을 볼 수 있습니다.</p>
       </div>
@@ -1360,6 +1548,7 @@
         </div>
 
         <div class="carousel-nav">
+          <p class="carousel-count" aria-hidden="true"><b data-count>01</b><i>/ 04</i></p>
           <div class="carousel-dots" role="group" aria-label="제품 선택">
             <button class="carousel-dot is-active" type="button" aria-label="1번째 제품 보기" aria-current="true">1</button>
             <button class="carousel-dot" type="button" aria-label="2번째 제품 보기">2</button>
@@ -1388,7 +1577,7 @@
   <section class="sec" id="oem">
     <div class="wrap oem-grid">
       <div>
-        <p class="eyebrow rise"><span class="bar"></span>03 — OEM · ODM</p>
+        <p class="eyebrow rise"><span class="bar"></span>04 — OEM · ODM</p>
         <h2 class="h2 rise">브랜드의 제품을,<br>함께 만듭니다</h2>
         <p class="lead rise">
           제품의 기획과 제형, 용량, 향, 패키지까지.
@@ -1442,7 +1631,7 @@
   <section class="sec" id="location">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow rise"><span class="bar"></span>04 — 오시는 길</p>
+        <p class="eyebrow rise"><span class="bar"></span>05 — 오시는 길</p>
         <h2 class="h2 rise">경기 화성, 야목동길에서</h2>
         <p class="lead rise">워시엘은 경기도 화성시 효행구 매송면에 있습니다. 방문 상담을 원하시면 미리 연락 주세요.</p>
       </div>
@@ -1478,7 +1667,7 @@
   <section class="sec" id="contact">
     <div class="wrap contact-grid">
       <div class="contact-copy">
-        <p class="eyebrow rise"><span class="bar"></span>05 — 문의 접수</p>
+        <p class="eyebrow rise"><span class="bar"></span>06 — 문의 접수</p>
         <h2 class="h2 rise">OEM · ODM 문의</h2>
         <p class="lead rise">전화, 이메일, 카카오톡 또는 아래 양식으로 문의해 주세요. 제품 사양과 수량을 함께 알려주시면 상담이 빠릅니다.</p>
 
@@ -1514,15 +1703,17 @@
 
       <div class="form-card rise" id="form-card">
         <form id="inquiry" novalidate>
-          <div class="field">
-            <label for="company">회사명 <span class="req">필수</span></label>
-            <input id="company" name="company" type="text" autocomplete="organization" placeholder="회사명을 입력해 주세요" required data-required>
-            <p class="err" aria-live="polite"></p>
-          </div>
-          <div class="field">
-            <label for="person">담당자명 <span class="req">필수</span></label>
-            <input id="person" name="person" type="text" autocomplete="name" placeholder="담당자 성함을 입력해 주세요" required data-required>
-            <p class="err" aria-live="polite"></p>
+          <div class="field-row">
+            <div class="field">
+              <label for="company">회사명 <span class="req">필수</span></label>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="회사명을 입력해 주세요" required data-required>
+              <p class="err" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="person">담당자명 <span class="req">필수</span></label>
+              <input id="person" name="person" type="text" autocomplete="name" placeholder="담당자 성함을 입력해 주세요" required data-required>
+              <p class="err" aria-live="polite"></p>
+            </div>
           </div>
           <div class="field">
             <label for="phone">연락처 <span class="req">필수</span></label>
@@ -1568,24 +1759,42 @@
 </main>
 
 <footer class="site-footer">
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <p class="brand-name">wash:L</p>
-      <p class="footer-company">주식회사 더블유앤에이치리빙 · wash:L</p>
-      <p class="footer-desc">세제류 · 화장품 제조 및 유통<br>OEM · ODM</p>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand footer-logo" href="#top" aria-label="워시엘 홈으로">
+          <svg class="brand-dot" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9.5" cy="14" r="6.2"/>
+            <circle cx="18" cy="7.5" r="3.2"/>
+          </svg>
+          <span class="brand-name">wash:L</span>
+          <span class="brand-sub">워시엘</span>
+        </a>
+        <p class="footer-desc">세제류 · 화장품 제조 및 유통<br>OEM · ODM</p>
+      </div>
+
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p class="footer-label">Contact</p>
+          <p><a class="footer-tel" href="tel:1833-9389">1833-9389</a></p>
+          <p><a class="footer-mail" href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98">gkwlsdkdl@naver.com</a></p>
+          <p><a class="footer-kakao" href="https://pf.kakao.com/_njZxmX" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.3l-1 3.3c-.1.3.2.5.4.4l3.8-2.4c.6.1 1.2.1 1.9.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.4 12 3.4z"/></svg>카카오톡 채널 상담
+          </a></p>
+        </div>
+
+        <div class="footer-col">
+          <p class="footer-label">Company</p>
+          <p class="footer-legal"><b>주식회사 더블유앤에이치리빙</b> (W&amp;H LIVING CO.,Ltd.)</p>
+          <p class="footer-legal">대표 김혁진 · 송원석</p>
+          <p class="footer-legal">사업자등록번호 501-88-03565</p>
+          <p class="footer-legal">업태·종목 제조업 · 치약, 비누 및 기타 세제 제조업</p>
+          <p class="footer-legal">경기도 화성시 효행구 매송면 야목동길26번길 11</p>
+        </div>
+      </div>
     </div>
-    <div class="footer-info">
-      <a href="tel:1833-9389">1833-9389</a>
-      <p><a class="footer-mail" href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98">gkwlsdkdl@naver.com</a></p>
-      <p><a class="footer-kakao" href="https://pf.kakao.com/_njZxmX" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.3l-1 3.3c-.1.3.2.5.4.4l3.8-2.4c.6.1 1.2.1 1.9.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.4 12 3.4z"/></svg>카카오톡 채널 상담
-      </a></p>
-      <p class="footer-legal">
-        <b>주식회사 더블유앤에이치리빙</b> (W&amp;H LIVING CO.,Ltd.)<br>
-        대표 김혁진 · 송원석 · 사업자등록번호 501-88-03565<br>
-        업태·종목 제조업 · 치약, 비누 및 기타 세제 제조업<br>
-        경기도 화성시 효행구 매송면 야목동길26번길 11
-      </p>
+
+    <div class="footer-bottom">
       <p class="footer-copy">© 2026 주식회사 더블유앤에이치리빙 · wash:L. All rights reserved.</p>
     </div>
   </div>
@@ -1759,6 +1968,7 @@
     if (!track) return;
     var slides = [].slice.call(track.querySelectorAll('.product'));
     var dots = [].slice.call(carousel.querySelectorAll('.carousel-dot'));
+    var countEl = carousel.querySelector('[data-count]');
     var btnPrev = carousel.querySelector('[data-dir="-1"]');
     var btnNext = carousel.querySelector('[data-dir="1"]');
     if (!slides.length) return;
@@ -1790,6 +2000,7 @@
       return best;
     }
     function paint() {
+      if (countEl) countEl.textContent = ('0' + (active + 1)).slice(-2);
       dots.forEach(function (d, i) {
         if (i === active) { d.classList.add('is-active'); d.setAttribute('aria-current', 'true'); }
         else { d.classList.remove('is-active'); d.removeAttribute('aria-current'); }
