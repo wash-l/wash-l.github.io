@@ -797,6 +797,22 @@
   }
   .contact-mail:hover{color:var(--accent)}
   .contact-copy-row{margin:14px 0 0}
+  /* ---------- kakao channel ---------- */
+  .kakao-cta{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    margin:20px 0 0;padding:13px 24px;
+    border-radius:999px;
+    background:#FEE500;color:#191919;
+    font-size:14.5px;font-weight:800;letter-spacing:-.01em;
+    text-decoration:none;
+    box-shadow:0 14px 26px -18px rgba(10,30,45,.7);
+    transition:transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, background .25s;
+  }
+  .kakao-cta svg{width:19px;height:19px;flex:none}
+  .kakao-cta:hover{transform:translateY(-1px);background:#FFE44D;box-shadow:0 16px 30px -18px rgba(10,30,45,.8)}
+  .kakao-cta:active{transform:translateY(0)}
+  .kakao-note{margin:10px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink-3)}
+  .kakao-note b{color:var(--ink);font-weight:700}
   .contact-points{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
   .contact-points li{display:flex;gap:10px;font-size:14px;color:var(--ink-2)}
   .contact-points svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--accent)}
@@ -903,6 +919,9 @@
   .footer-info a{font-weight:800;color:var(--ink);text-decoration:none;font-size:14px;letter-spacing:.02em}
   .footer-info a:hover{color:var(--accent)}
   .footer-info .footer-mail{font-size:13px;letter-spacing:.01em;overflow-wrap:anywhere}
+  .footer-info .footer-kakao{display:inline-flex;align-items:center;gap:7px;font-size:13.5px}
+  .footer-info .footer-kakao svg{width:14px;height:14px;flex:none;color:#FEE500}
+  .footer-info .footer-kakao:hover svg{color:#FFE44D}
   .footer-info p{margin:3px 0 0}
   .footer-legal{margin:10px 0 0;font-size:11.5px;line-height:1.85;letter-spacing:.01em;color:var(--ink-2)}
   .footer-legal b{color:var(--ink);font-weight:700}
@@ -917,7 +936,7 @@
   /* ---------- mobile action bar ---------- */
   .dock{
     position:fixed;left:0;right:0;bottom:0;z-index:45;
-    display:grid;grid-template-columns:1fr 1fr;gap:10px;
+    display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;
     padding:10px 16px;
     padding-bottom:calc(10px + env(safe-area-inset-bottom));
     background:var(--paper);
@@ -926,7 +945,10 @@
     backdrop-filter:saturate(160%) blur(16px);
     border-top:1px solid var(--line);
   }
-  .dock .btn{padding:12px 14px;font-size:13.5px}
+  .dock .btn{padding:12px 10px;font-size:13px;gap:6px}
+  .dock .btn svg{width:15px;height:15px}
+  .dock .kakao-btn{background:#FEE500;color:#191919;border-color:#FEE500}
+  .dock .kakao-btn:hover{box-shadow:0 10px 20px -14px rgba(10,30,45,.65)}
   @media (min-width:880px){.dock{display:none}}
 
   /* ---------- toast ---------- */
@@ -1458,11 +1480,17 @@
       <div class="contact-copy">
         <p class="eyebrow rise"><span class="bar"></span>05 — 문의 접수</p>
         <h2 class="h2 rise">OEM · ODM 문의</h2>
-        <p class="lead rise">전화, 이메일 또는 아래 양식으로 문의해 주세요. 제품 사양과 수량을 함께 알려주시면 상담이 빠릅니다.</p>
+        <p class="lead rise">전화, 이메일, 카카오톡 또는 아래 양식으로 문의해 주세요. 제품 사양과 수량을 함께 알려주시면 상담이 빠릅니다.</p>
 
         <a class="tel-big rise" href="tel:1833-9389"><span>TEL</span>1833-9389</a>
         <a class="contact-mail rise" href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98"><span>EMAIL</span>gkwlsdkdl@naver.com</a>
         <p class="contact-copy-row rise"><button class="btn ghost sm" type="button" id="copy-email">메일 주소 복사</button></p>
+
+        <a class="kakao-cta rise" href="https://pf.kakao.com/_njZxmX" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.3l-1 3.3c-.1.3.2.5.4.4l3.8-2.4c.6.1 1.2.1 1.9.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.4 12 3.4z"/></svg>
+          카카오톡 채널 상담
+        </a>
+        <p class="kakao-note rise">카카오톡 채널 <b>워시엘</b>에서 1:1로 바로 문의하실 수 있습니다.</p>
 
         <ul class="contact-points rise">
           <li>
@@ -1549,6 +1577,9 @@
     <div class="footer-info">
       <a href="tel:1833-9389">1833-9389</a>
       <p><a class="footer-mail" href="mailto:gkwlsdkdl@naver.com?subject=OEM%C2%B7ODM%20%EB%AC%B8%EC%9D%98">gkwlsdkdl@naver.com</a></p>
+      <p><a class="footer-kakao" href="https://pf.kakao.com/_njZxmX" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.3l-1 3.3c-.1.3.2.5.4.4l3.8-2.4c.6.1 1.2.1 1.9.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.4 12 3.4z"/></svg>카카오톡 채널 상담
+      </a></p>
       <p class="footer-legal">
         <b>주식회사 더블유앤에이치리빙</b> (W&amp;H LIVING CO.,Ltd.)<br>
         대표 김혁진 · 송원석 · 사업자등록번호 501-88-03565<br>
@@ -1564,6 +1595,10 @@
   <a class="btn ghost" href="tel:1833-9389">
     <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 2.5h2.4l1.2 3-1.6 1.1a8.4 8.4 0 0 0 4.2 4.2l1.1-1.6 3 1.2v2.4c0 .6-.5 1.1-1.1 1.1A11.8 11.8 0 0 1 2.1 3.6c0-.6.5-1.1 1.1-1.1z"/></svg>
     전화하기
+  </a>
+  <a class="btn kakao-btn" href="https://pf.kakao.com/_njZxmX" target="_blank" rel="noopener noreferrer">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4c-5.2 0-9.4 3.3-9.4 7.4 0 2.6 1.7 4.9 4.3 6.3l-1 3.3c-.1.3.2.5.4.4l3.8-2.4c.6.1 1.2.1 1.9.1 5.2 0 9.4-3.3 9.4-7.4S17.2 3.4 12 3.4z"/></svg>
+    카톡 상담
   </a>
   <a class="btn" href="#contact">문의 접수</a>
 </div>
