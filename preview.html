@@ -1190,14 +1190,44 @@
     color:var(--accent);
   }
   .daily-cap span{font-size:12.5px;line-height:1.5;color:var(--ink-2);letter-spacing:-.01em}
+  .daily-note{grid-column:1 / -1;min-width:0}
+  .daily-note-inner{
+    height:100%;min-height:240px;
+    display:flex;flex-direction:column;justify-content:center;gap:12px;
+    padding:26px 24px;
+    border:1px solid var(--line);border-radius:20px;
+    background:linear-gradient(158deg,#FFFFFF 0%,#EDF8FD 100%);
+  }
+  .daily-note-label{
+    margin:0;
+    font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--accent);
+  }
+  .daily-note-text{
+    margin:0;
+    font-family:var(--serif);
+    font-size:clamp(18px,2.4vw,22px);line-height:1.55;letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .daily-note-link{
+    display:inline-flex;align-items:center;gap:6px;
+    margin-top:2px;
+    font-size:12.5px;font-weight:700;color:var(--accent);text-decoration:none;
+    width:max-content;
+  }
+  .daily-note-link svg{width:13px;height:13px;flex:none;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+  .daily-note-link:hover svg{transform:translateX(3px)}
   @media (min-width:700px){
-    .daily-grid{grid-template-columns:repeat(2,1fr);gap:16px}
+    .daily-grid{grid-template-columns:repeat(3,1fr);gap:16px}
     .daily-shot img{aspect-ratio:1 / 1}
+    .daily-card--wide{grid-column:1 / -1}
     .daily-card--wide .daily-shot img{aspect-ratio:2.15 / 1}
+    .daily-note{grid-column:auto}
     .daily-cap span{font-size:13.5px}
   }
   @media (prefers-color-scheme: dark){
     .daily-shot{box-shadow:0 26px 46px -34px rgba(0,0,0,.9)}
+    .daily-note-inner{background:linear-gradient(158deg,#0F2C3E 0%,#0A2233 100%)}
   }
 
   /* ---------- carousel controls ---------- */
@@ -1444,6 +1474,15 @@
                  alt="린넨 수건과 니트를 가지런히 쌓아 둔 옷장 선반 위의 워시엘 섬유유연제">
           </figure>
           <figcaption class="daily-cap"><b>Linen</b><span>옷장에 남는 결, 섬유유연제</span></figcaption>
+        </li>
+        <li class="daily-note rise" style="--d:.24s">
+          <div class="daily-note-inner">
+            <p class="daily-note-label">wash:L</p>
+            <p class="daily-note-text">매일의 자리에서,<br>같은 기준으로.</p>
+            <a class="daily-note-link" href="#products">제품 라인업 보기
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+          </div>
         </li>
       </ul>
     </div>
