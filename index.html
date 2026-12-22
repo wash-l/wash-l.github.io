@@ -2054,7 +2054,7 @@
     var nodes = document.querySelectorAll('[data-i18n]');
     var text = [];
     for (var i = 0; i < nodes.length; i++) {
-      text.push({ el: nodes[i], ko: nodes[i].innerHTML });
+      text.push({ el: nodes[i], key: nodes[i].getAttribute('data-i18n'), ko: nodes[i].innerHTML });
     }
     var attrs = [];
     var pairs = [
