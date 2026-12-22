@@ -2126,12 +2126,39 @@
     } catch (e) { return ''; }
   }
 
+  function detectBrowserLang() {
+    var list = [];
+    try {
+      if (typeof navigator !== 'undefined' && navigator) {
+        var langs = navigator.languages;
+        if (langs && typeof langs.length === 'number') {
+          for (var i = 0; i < langs.length; i++) {
+            if (typeof langs[i] === 'string' && langs[i]) list.push(langs[i]);
+          }
+        }
+        if (!list.length && typeof navigator.language === 'string' && navigator.language) {
+          list.push(navigator.language);
+        }
+      }
+    } catch (e) { list = []; }
+    if (!list.length) return 'ko';
+    for (var j = 0; j < list.length; j++) {
+      var tag = list[j].toLowerCase().replace(/_/g, '-');
+      if (tag.indexOf('ko') === 0) return 'ko';
+      if (tag.indexOf('ja') === 0) return 'ja';
+      if (tag.indexOf('zh') === 0) return 'zh';
+      if (tag.indexOf('en') === 0) return 'en';
+    }
+    return 'en';
+  }
+
   function initLang() {
     var saved = '';
     try { saved = window.localStorage.getItem(LANG_KEY) || ''; } catch (e) { saved = ''; }
     if (!I18N[saved]) saved = '';
     var param = readLangParam();
-    var start = param || saved || 'ko';
+    /* 우선순위: URL ?lang= > 직접 저장한 선택 > 브라우저/기기 언어 자동 감지 (자동 감지 값은 저장하지 않음) */
+    var start = param || saved || detectBrowserLang();
     applyLang(start);
     var btns = document.querySelectorAll('.lang-btn');
     for (var i = 0; i < btns.length; i++) {
