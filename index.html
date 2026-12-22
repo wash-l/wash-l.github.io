@@ -1392,7 +1392,7 @@
     .header-inner{gap:8px}
     .lang-switch{padding:2px;gap:1px}
     .lang-btn{padding:5px 6px;font-size:10.5px}
-    .header-cta{margin-left:0;padding:9px 12px}
+    .header-cta{margin-left:0;padding:9px 10px}
   }
   @media (max-width:339px){
     .header-cta{display:none}
@@ -1401,27 +1401,27 @@
   .loc-facts li .loc-val{min-width:0;font-size:inherit;font-weight:inherit;letter-spacing:inherit;color:inherit}
   .header-cta{white-space:nowrap}
   .dock .btn{white-space:nowrap}
-  html[lang="en"] .addr-sub{display:none}
-  html[lang="en"] .modal-spec div{grid-template-columns:118px 1fr}
-  html[lang="en"] .summary div{grid-template-columns:104px 1fr}
-  html[lang="ja"] .modal-spec div,html[lang="zh"] .modal-spec div{grid-template-columns:92px 1fr}
-  html[lang="zh"] .lead,html[lang="zh"] .note,html[lang="zh"] .product-desc,html[lang="zh"] .product-foot,html[lang="zh"] .daily-cap span{overflow-wrap:anywhere}
-  html[lang="en"] body,html[lang="ja"] body,html[lang="zh"] body{word-break:normal}
-  html[lang="ja"] body{
+  html:lang(en) .addr-sub{display:none}
+  html:lang(en) .modal-spec div{grid-template-columns:118px 1fr}
+  html:lang(en) .summary div{grid-template-columns:104px 1fr}
+  html:lang(ja) .modal-spec div,html:lang(zh) .modal-spec div{grid-template-columns:92px 1fr}
+  html:lang(zh) .lead,html:lang(zh) .note,html:lang(zh) .product-desc,html:lang(zh) .product-foot,html:lang(zh) .daily-cap span{overflow-wrap:anywhere}
+  html:lang(en) body,html:lang(ja) body,html:lang(zh) body{word-break:normal}
+  html:lang(ja) body{
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,system-ui,sans-serif;
     line-break:strict;
   }
-  html[lang="zh"] body{
+  html:lang(zh) body{
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
   }
-  html[lang="en"] .h1,html[lang="en"] .h2{letter-spacing:-.028em}
-  html[lang="en"] .h1{font-size:clamp(26px,5.8vw,44px)}
-  html[lang="ja"] .h1{font-size:clamp(25px,5.4vw,42px)}
-  html[lang="zh"] .h1{font-size:25px;font-size:clamp(25px,5.6vw,44px)}
-  html[lang="ja"] .h1,html[lang="ja"] .h2,html[lang="ja"] .quote,html[lang="ja"] .daily-note-text,
-  html[lang="zh"] .h1,html[lang="zh"] .h2,html[lang="zh"] .quote,html[lang="zh"] .daily-note-text{letter-spacing:0}
-  html[lang="ja"] .h1,html[lang="ja"] .h2{line-height:1.42}
-  html[lang="zh"] .h1,html[lang="zh"] .h2{line-height:1.38}
+  html:lang(en) .h1,html:lang(en) .h2{letter-spacing:-.028em}
+  html:lang(en) .h1{font-size:clamp(26px,5.8vw,44px)}
+  html:lang(ja) .h1{font-size:clamp(25px,5.4vw,42px)}
+  html:lang(zh) .h1{font-size:25px;font-size:clamp(25px,5.6vw,44px)}
+  html:lang(ja) .h1,html:lang(ja) .h2,html:lang(ja) .quote,html:lang(ja) .daily-note-text,
+  html:lang(zh) .h1,html:lang(zh) .h2,html:lang(zh) .quote,html:lang(zh) .daily-note-text{letter-spacing:0}
+  html:lang(ja) .h1,html:lang(ja) .h2{line-height:1.42}
+  html:lang(zh) .h1,html:lang(zh) .h2{line-height:1.38}
 </style>
 </head>
 <body id="top">
