@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>preview audit</title>
+<style>html,body{margin:0}iframe{display:block;border:0;width:100%;height:400px}body>div{height:0;overflow:hidden}</style></head>
+<body>
+<div id="frames"></div>
+<script>
+var q = new URLSearchParams(location.search);
+var w = +(q.get('w') || 390);
+var v = q.get('v') || '1';
+var box = document.getElementById('frames');
+['ko','en','ja','zh'].forEach(function (lang) {
+  var f = document.createElement('iframe');
+  f.setAttribute('data-lang', lang);
+  f.style.width = w + 'px';
+  f.src = './index.html?lang=' + lang + '&v=' + encodeURIComponent(v);
+  box.appendChild(f);
+});
+</script>
+</body></html>
